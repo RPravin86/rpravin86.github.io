@@ -1,0 +1,5053 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Technical documentation for QA Automation Engineers">
+      
+      
+      
+      
+        <link rel="prev" href="../../module-03-testing-strategy/interview/questions-and-answers/">
+      
+      
+        <link rel="next" href="../../../phase-02-operating-systems/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+    
+    
+      
+        <title>Phase Consolidation Assessment - QA Automation Knowledge Hub</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#a-multiple-choice-questions" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../../.." title="QA Automation Knowledge Hub" class="md-header__button md-logo" aria-label="QA Automation Knowledge Hub" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            QA Automation Knowledge Hub
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Phase Consolidation Assessment
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../../../java/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Java
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../../../selenium/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Selenium
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../../../appium/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Appium
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../../../rest-assured/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  REST Assured
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../../../playwright/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Playwright
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../../../github-actions/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  GitHub Actions
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../../../ci-cd/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  CI/CD
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../../../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Mobile Automation Engineering
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../../.." title="QA Automation Knowledge Hub" class="md-nav__button md-logo" aria-label="QA Automation Knowledge Hub" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    QA Automation Knowledge Hub
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../../java/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Java
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Java
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../../selenium/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Selenium
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Selenium
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../../appium/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appium
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Appium
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../appium/01-appium-architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    01 - Appium Architecture & Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../../rest-assured/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    REST Assured
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    REST Assured
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../../playwright/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Playwright
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Playwright
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../../github-actions/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitHub Actions
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    GitHub Actions
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../../ci-cd/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CI/CD
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CI/CD
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mobile Automation Engineering
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Mobile Automation Engineering
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    01 — Mobile Testing Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9_2" id="__nav_9_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_9_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    01 — Mobile Testing Fundamentals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_2_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phase 01 — Foundations
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9_2_2" id="__nav_9_2_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_9_2_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_9_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Phase 01 — Foundations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_2_2_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../module-01-mobile-applications/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    M01 — Introduction to Mobile Applications
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9_2_2_2" id="__nav_9_2_2_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_9_2_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_2_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    M01 — Introduction to Mobile Applications
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-01-mobile-applications/assessments/coding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coding
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-01-mobile-applications/assessments/mcq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mcq
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-01-mobile-applications/assessments/scenarios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scenarios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-01-mobile-applications/hands-on/lab-01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 01
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-01-mobile-applications/interview/questions-and-answers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Questions And Answers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_2_2_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../module-02-testing-fundamentals/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    M02 — Mobile Testing Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9_2_2_3" id="__nav_9_2_2_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_9_2_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_2_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    M02 — Mobile Testing Fundamentals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-02-testing-fundamentals/assessments/assessment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assessment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-02-testing-fundamentals/hands-on/lab-01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 01
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-02-testing-fundamentals/interview/questions-and-answers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Questions And Answers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_2_2_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../module-03-testing-strategy/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    M03 — Mobile Testing Strategy
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9_2_2_4" id="__nav_9_2_2_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_9_2_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_2_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    M03 — Mobile Testing Strategy
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-03-testing-strategy/assessments/assessment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assessment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-03-testing-strategy/hands-on/lab-01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 01
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-03-testing-strategy/interview/questions-and-answers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Questions And Answers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phase Consolidation Assessment
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phase Consolidation Assessment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#a-multiple-choice-questions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A. Multiple-choice questions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="A. Multiple-choice questions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mcq-01-m01-t01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-01 — M01-T01
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-02-m01-t01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-02 — M01-T01
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-03-m01-t02" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-03 — M01-T02
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-04-m01-t02" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-04 — M01-T02
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-05-m01-t03" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-05 — M01-T03
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-06-m01-t03" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-06 — M01-T03
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-07-m01-t03" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-07 — M01-T03
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-08-m01-t04" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-08 — M01-T04
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-09-m01-t04" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-09 — M01-T04
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-10-m01-t05" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-10 — M01-T05
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-11-m01-t05" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-11 — M01-T05
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-12-m01-t05" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-12 — M01-T05
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-13-m01-t06" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-13 — M01-T06
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-14-m01-t06" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-14 — M01-T06
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-15-m02-t01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-15 — M02-T01
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-16-m02-t01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-16 — M02-T01
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-17-m02-t02" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-17 — M02-T02
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-18-m02-t02" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-18 — M02-T02
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-19-m02-t03" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-19 — M02-T03
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-20-m02-t03" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-20 — M02-T03
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-21-m02-t03" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-21 — M02-T03
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-22-m02-t04" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-22 — M02-T04
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-23-m02-t04" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-23 — M02-T04
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-24-m02-t05" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-24 — M02-T05
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-25-m02-t05" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-25 — M02-T05
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-26-m02-t05" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-26 — M02-T05
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-27-m02-t06" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-27 — M02-T06
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-28-m02-t06" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-28 — M02-T06
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-29-m02-t06" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-29 — M02-T06
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-30-m03-t01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-30 — M03-T01
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-31-m03-t01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-31 — M03-T01
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-32-m03-t01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-32 — M03-T01
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-33-m03-t02" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-33 — M03-T02
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-34-m03-t02" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-34 — M03-T02
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-35-m03-t02" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-35 — M03-T02
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-36-m03-t03" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-36 — M03-T03
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-37-m03-t03" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-37 — M03-T03
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-38-m03-t03" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-38 — M03-T03
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-39-m03-t04" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-39 — M03-T04
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-40-m03-t04" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-40 — M03-T04
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-41-m03-t04" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-41 — M03-T04
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-42-m03-t05" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-42 — M03-T05
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-43-m03-t05" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-43 — M03-T05
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-44-m03-t05" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-44 — M03-T05
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-45-m03-t06" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-45 — M03-T06
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-46-m03-t06" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-46 — M03-T06
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-47-m03-t06" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-47 — M03-T06
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-48-m01-t03m03-t02" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-48 — M01-T03/M03-T02
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-49-m02-t05m03-t04" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-49 — M02-T05/M03-T04
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-50-m01-t04m03-t06" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-50 — M01-T04/M03-T06
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#b-integrated-practical-scenarios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B. Integrated practical scenarios
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="B. Integrated practical scenarios">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pra-01-hybrid-onboarding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PRA-01 — Hybrid onboarding
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pra-02-pwa-stale-history" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PRA-02 — PWA stale history
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pra-03-shared-code-checkout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PRA-03 — Shared-code checkout
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pra-04-interrupted-transfer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PRA-04 — Interrupted transfer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pra-05-limited-devices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PRA-05 — Limited devices
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pra-06-regression-window" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PRA-06 — Regression window
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pra-07-automation-economics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PRA-07 — Automation economics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pra-08-flaky-shared-account" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PRA-08 — Flaky shared account
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pra-09-accessibility-release-gap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PRA-09 — Accessibility release gap
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pra-10-release-recommendation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PRA-10 — Release recommendation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#c-interview-preparation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C. Interview preparation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="C. Interview preparation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#int-01-how-do-you-classify-an-unfamiliar-mobile-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INT-01 — How do you classify an unfamiliar mobile workflow?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#int-02-how-do-you-test-a-hybrid-app" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INT-02 — How do you test a hybrid app?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#int-03-how-do-you-test-a-pwa-update" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INT-03 — How do you test a PWA update?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#int-04-how-do-you-test-shared-code-apps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INT-04 — How do you test shared-code apps?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#int-05-what-makes-a-mobile-test-oracle-reliable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INT-05 — What makes a mobile test oracle reliable?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#int-06-how-do-mobile-and-desktop-testing-differ" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INT-06 — How do mobile and desktop testing differ?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#int-07-how-do-you-balance-functional-and-non-functional-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INT-07 — How do you balance functional and non-functional tests?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#int-08-when-do-you-choose-manual-testing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INT-08 — When do you choose manual testing?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#int-09-how-do-you-investigate-intermittent-mobile-failures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INT-09 — How do you investigate intermittent mobile failures?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#int-10-how-does-qe-support-the-release-lifecycle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INT-10 — How does QE support the release lifecycle?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#int-11-how-do-you-use-risk-scores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INT-11 — How do you use risk scores?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#int-12-how-do-you-design-test-layers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INT-12 — How do you design test layers?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#int-13-how-do-you-select-regression-suites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INT-13 — How do you select regression suites?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#int-14-how-do-you-choose-device-coverage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INT-14 — How do you choose device coverage?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#int-15-how-do-you-evaluate-automation-roi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INT-15 — How do you evaluate automation ROI?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#int-16-how-do-you-handle-limited-release-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INT-16 — How do you handle limited release time?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#int-17-how-do-you-prevent-duplicate-financial-transactions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INT-17 — How do you prevent duplicate financial transactions?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#int-18-what-are-entry-and-exit-criteria" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INT-18 — What are entry and exit criteria?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#int-19-how-do-you-recommend-conditional-release" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INT-19 — How do you recommend conditional release?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#int-20-how-do-you-improve-strategy-after-release" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INT-20 — How do you improve strategy after release?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_2_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../phase-02-operating-systems/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phase 02 — Mobile Operating Systems & Architecture
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9_2_3" id="__nav_9_2_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_9_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Phase 02 — Mobile Operating Systems & Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_2_3_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../phase-02-operating-systems/module-01-android-architecture/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    M01 — Android Architecture & Internals
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9_2_3_2" id="__nav_9_2_3_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_9_2_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_2_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    M01 — Android Architecture & Internals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../phase-02-operating-systems/module-01-android-architecture/assessments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assessment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../phase-02-operating-systems/module-01-android-architecture/hands-on/lab-01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 01
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../phase-02-operating-systems/module-01-android-architecture/hands-on/lab-02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 02
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../phase-02-operating-systems/module-01-android-architecture/interview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_2_3_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../phase-02-operating-systems/module-02-ios-architecture/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    M02 — iOS Architecture & Internals
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9_2_3_3" id="__nav_9_2_3_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_9_2_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_2_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    M02 — iOS Architecture & Internals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../phase-02-operating-systems/module-02-ios-architecture/assessments/ios-architecture-assessment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assessment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../phase-02-operating-systems/module-02-ios-architecture/hands-on/ios-architecture-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../phase-02-operating-systems/module-02-ios-architecture/interview/ios-architecture-interview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_2_3_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../phase-02-operating-systems/module-03-android-vs-ios/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    M03 — Android vs iOS Platform Engineering
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9_2_3_4" id="__nav_9_2_3_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_9_2_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_2_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    M03 — Android vs iOS Platform Engineering
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../phase-02-operating-systems/module-03-android-vs-ios/assessments/android-ios-platform-assessment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assessment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../phase-02-operating-systems/module-03-android-vs-ios/hands-on/android-ios-platform-diagnostics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../phase-02-operating-systems/module-03-android-vs-ios/interview/android-ios-platform-interviews/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_2_3_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_9_2_3_5" id="__nav_9_2_3_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Consolidated Assessment
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_9_2_3_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_2_3_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Consolidated Assessment
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../phase-02-operating-systems/assessments/phase-02-mcq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCQs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../phase-02-operating-systems/assessments/phase-02-practical/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practicals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../phase-02-operating-systems/assessments/phase-02-interview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interview Questions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#a-multiple-choice-questions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A. Multiple-choice questions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="A. Multiple-choice questions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mcq-01-m01-t01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-01 — M01-T01
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-02-m01-t01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-02 — M01-T01
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-03-m01-t02" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-03 — M01-T02
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-04-m01-t02" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-04 — M01-T02
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-05-m01-t03" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-05 — M01-T03
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-06-m01-t03" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-06 — M01-T03
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-07-m01-t03" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-07 — M01-T03
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-08-m01-t04" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-08 — M01-T04
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-09-m01-t04" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-09 — M01-T04
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-10-m01-t05" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-10 — M01-T05
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-11-m01-t05" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-11 — M01-T05
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-12-m01-t05" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-12 — M01-T05
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-13-m01-t06" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-13 — M01-T06
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-14-m01-t06" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-14 — M01-T06
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-15-m02-t01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-15 — M02-T01
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-16-m02-t01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-16 — M02-T01
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-17-m02-t02" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-17 — M02-T02
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-18-m02-t02" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-18 — M02-T02
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-19-m02-t03" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-19 — M02-T03
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-20-m02-t03" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-20 — M02-T03
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-21-m02-t03" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-21 — M02-T03
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-22-m02-t04" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-22 — M02-T04
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-23-m02-t04" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-23 — M02-T04
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-24-m02-t05" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-24 — M02-T05
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-25-m02-t05" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-25 — M02-T05
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-26-m02-t05" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-26 — M02-T05
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-27-m02-t06" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-27 — M02-T06
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-28-m02-t06" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-28 — M02-T06
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-29-m02-t06" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-29 — M02-T06
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-30-m03-t01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-30 — M03-T01
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-31-m03-t01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-31 — M03-T01
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-32-m03-t01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-32 — M03-T01
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-33-m03-t02" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-33 — M03-T02
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-34-m03-t02" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-34 — M03-T02
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-35-m03-t02" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-35 — M03-T02
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-36-m03-t03" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-36 — M03-T03
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-37-m03-t03" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-37 — M03-T03
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-38-m03-t03" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-38 — M03-T03
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-39-m03-t04" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-39 — M03-T04
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-40-m03-t04" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-40 — M03-T04
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-41-m03-t04" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-41 — M03-T04
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-42-m03-t05" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-42 — M03-T05
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-43-m03-t05" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-43 — M03-T05
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-44-m03-t05" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-44 — M03-T05
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-45-m03-t06" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-45 — M03-T06
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-46-m03-t06" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-46 — M03-T06
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-47-m03-t06" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-47 — M03-T06
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-48-m01-t03m03-t02" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-48 — M01-T03/M03-T02
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-49-m02-t05m03-t04" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-49 — M02-T05/M03-T04
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcq-50-m01-t04m03-t06" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ-50 — M01-T04/M03-T06
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#b-integrated-practical-scenarios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B. Integrated practical scenarios
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="B. Integrated practical scenarios">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pra-01-hybrid-onboarding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PRA-01 — Hybrid onboarding
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pra-02-pwa-stale-history" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PRA-02 — PWA stale history
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pra-03-shared-code-checkout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PRA-03 — Shared-code checkout
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pra-04-interrupted-transfer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PRA-04 — Interrupted transfer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pra-05-limited-devices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PRA-05 — Limited devices
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pra-06-regression-window" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PRA-06 — Regression window
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pra-07-automation-economics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PRA-07 — Automation economics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pra-08-flaky-shared-account" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PRA-08 — Flaky shared account
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pra-09-accessibility-release-gap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PRA-09 — Accessibility release gap
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pra-10-release-recommendation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PRA-10 — Release recommendation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#c-interview-preparation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C. Interview preparation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="C. Interview preparation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#int-01-how-do-you-classify-an-unfamiliar-mobile-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INT-01 — How do you classify an unfamiliar mobile workflow?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#int-02-how-do-you-test-a-hybrid-app" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INT-02 — How do you test a hybrid app?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#int-03-how-do-you-test-a-pwa-update" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INT-03 — How do you test a PWA update?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#int-04-how-do-you-test-shared-code-apps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INT-04 — How do you test shared-code apps?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#int-05-what-makes-a-mobile-test-oracle-reliable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INT-05 — What makes a mobile test oracle reliable?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#int-06-how-do-mobile-and-desktop-testing-differ" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INT-06 — How do mobile and desktop testing differ?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#int-07-how-do-you-balance-functional-and-non-functional-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INT-07 — How do you balance functional and non-functional tests?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#int-08-when-do-you-choose-manual-testing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INT-08 — When do you choose manual testing?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#int-09-how-do-you-investigate-intermittent-mobile-failures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INT-09 — How do you investigate intermittent mobile failures?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#int-10-how-does-qe-support-the-release-lifecycle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INT-10 — How does QE support the release lifecycle?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#int-11-how-do-you-use-risk-scores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INT-11 — How do you use risk scores?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#int-12-how-do-you-design-test-layers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INT-12 — How do you design test layers?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#int-13-how-do-you-select-regression-suites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INT-13 — How do you select regression suites?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#int-14-how-do-you-choose-device-coverage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INT-14 — How do you choose device coverage?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#int-15-how-do-you-evaluate-automation-roi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INT-15 — How do you evaluate automation ROI?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#int-16-how-do-you-handle-limited-release-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INT-16 — How do you handle limited release time?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#int-17-how-do-you-prevent-duplicate-financial-transactions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INT-17 — How do you prevent duplicate financial transactions?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#int-18-what-are-entry-and-exit-criteria" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INT-18 — What are entry and exit criteria?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#int-19-how-do-you-recommend-conditional-release" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INT-19 — How do you recommend conditional release?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#int-20-how-do-you-improve-strategy-after-release" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INT-20 — How do you improve strategy after release?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="phase-01-consolidation-assessment">Phase 01 — Consolidation Assessment<a class="headerlink" href="#phase-01-consolidation-assessment" title="Permanent link">&para;</a></h1>
+<p>MAE-MTF-P01-ASM-001 | V1.0</p>
+<p>Scope: M01–M03, 18 topics. Hypothetical scenarios; no production access. MCQ threshold: 40/50 (80%). Practical scoring: 4 points each, 32/40 threshold. Interview timings are estimates, not measured.</p>
+<h2 id="a-multiple-choice-questions">A. Multiple-choice questions<a class="headerlink" href="#a-multiple-choice-questions" title="Permanent link">&para;</a></h2>
+<h3 id="mcq-01-m01-t01">MCQ-01 — M01-T01<a class="headerlink" href="#mcq-01-m01-t01" title="Permanent link">&para;</a></h3>
+<p>A vendor changes app-store distribution rules. What should QA revisit?</p>
+<p>A. Only button locators</p>
+<p>B. Only screen colors</p>
+<p>C. Only database indexes</p>
+<p>D. Installation and update paths under supported policies</p>
+<p><strong>Answer: D. Installation and update paths under supported policies.</strong> Distribution is an ecosystem dependency, not a UI detail.</p>
+<h3 id="mcq-02-m01-t01">MCQ-02 — M01-T01<a class="headerlink" href="#mcq-02-m01-t01" title="Permanent link">&para;</a></h3>
+<p>A login failure affects both mobile platforms simultaneously. What is a useful first hypothesis?</p>
+<p>A. Shared backend or authentication dependency</p>
+<p>B. The app store is necessarily down</p>
+<p>C. Both devices need replacement</p>
+<p>D. Both screens must have identical defects</p>
+<p><strong>Answer: A. Shared backend or authentication dependency.</strong> Shared services can explain correlated failures; evidence is still required.</p>
+<h3 id="mcq-03-m01-t02">MCQ-03 — M01-T02<a class="headerlink" href="#mcq-03-m01-t02" title="Permanent link">&para;</a></h3>
+<p>An Android app uses Compose. What establishes locator feasibility?</p>
+<p>A. Assume every widget has a resource ID</p>
+<p>B. Inspect exposed semantics and identifiers</p>
+<p>C. Use browser DOM by default</p>
+<p>D. Inspect APK size</p>
+<p><strong>Answer: B. Inspect exposed semantics and identifiers.</strong> Native rendering does not guarantee stable accessible identifiers.</p>
+<h3 id="mcq-04-m01-t02">MCQ-04 — M01-T02<a class="headerlink" href="#mcq-04-m01-t02" title="Permanent link">&para;</a></h3>
+<p>An iOS build fails installation before launch. Which evidence is relevant?</p>
+<p>A. Regression pass rate</p>
+<p>B. Transfer API response only</p>
+<p>C. Signing and provisioning details</p>
+<p>D. CSS layout</p>
+<p><strong>Answer: C. Signing and provisioning details.</strong> Installation depends on distribution and signing configuration.</p>
+<h3 id="mcq-05-m01-t03">MCQ-05 — M01-T03<a class="headerlink" href="#mcq-05-m01-t03" title="Permanent link">&para;</a></h3>
+<p>A native shell opens an embedded consent form. What is the best coverage plan?</p>
+<p>A. Native navigation plus web content and transition checks</p>
+<p>B. Native shell launch alone</p>
+<p>C. DOM checks alone</p>
+<p>D. Only unit tests for colors</p>
+<p><strong>Answer: A. Native navigation plus web content and transition checks.</strong> Hybrid workflows span native and web boundaries.</p>
+<h3 id="mcq-06-m01-t03">MCQ-06 — M01-T03<a class="headerlink" href="#mcq-06-m01-t03" title="Permanent link">&para;</a></h3>
+<p>A WebView cannot be inspected in the authorized build. What should QA do?</p>
+<p>A. Mark all web checks passed</p>
+<p>B. Disable security without approval</p>
+<p>C. Assume DOM locators work</p>
+<p>D. Record the limitation and seek supported test interfaces</p>
+<p><strong>Answer: D. Record the limitation and seek supported test interfaces.</strong> Inspectability is conditional; coverage gaps must be explicit.</p>
+<h3 id="mcq-07-m01-t03">MCQ-07 — M01-T03<a class="headerlink" href="#mcq-07-m01-t03" title="Permanent link">&para;</a></h3>
+<p>A web-to-native interface accepts malformed input. Which risk deserves coverage?</p>
+<p>A. App icon resolution</p>
+<p>B. Screen brightness</p>
+<p>C. Store rating</p>
+<p>D. Bridge validation and authorization</p>
+<p><strong>Answer: D. Bridge validation and authorization.</strong> Bridge inputs cross a trust boundary.</p>
+<h3 id="mcq-08-m01-t04">MCQ-08 — M01-T04<a class="headerlink" href="#mcq-08-m01-t04" title="Permanent link">&para;</a></h3>
+<p>A PWA shows old data after deployment. What should be investigated?</p>
+<p>A. Native signing only</p>
+<p>B. Device camera focus</p>
+<p>C. Appium server port only</p>
+<p>D. Service worker scope and cache invalidation</p>
+<p><strong>Answer: D. Service worker scope and cache invalidation.</strong> Cached responses can outlive a deployment.</p>
+<h3 id="mcq-09-m01-t04">MCQ-09 — M01-T04<a class="headerlink" href="#mcq-09-m01-t04" title="Permanent link">&para;</a></h3>
+<p>A PWA installs on one browser but not another. What conclusion is justified?</p>
+<p>A. PWA installation is mandatory everywhere</p>
+<p>B. Installation support depends on browser and implementation</p>
+<p>C. All browsers are defective</p>
+<p>D. It must be a native app</p>
+<p><strong>Answer: B. Installation support depends on browser and implementation.</strong> Installation behavior is not universal.</p>
+<h3 id="mcq-10-m01-t05">MCQ-10 — M01-T05<a class="headerlink" href="#mcq-10-m01-t05" title="Permanent link">&para;</a></h3>
+<p>A Flutter screen contains a platform view. What coverage is appropriate?</p>
+<p>A. Ignore platform views</p>
+<p>B. Only desktop browser checks</p>
+<p>C. Assume all controls are HTML</p>
+<p>D. Framework-aware checks plus relevant native integration checks</p>
+<p><strong>Answer: D. Framework-aware checks plus relevant native integration checks.</strong> Flutter can embed native platform views.</p>
+<h3 id="mcq-11-m01-t05">MCQ-11 — M01-T05<a class="headerlink" href="#mcq-11-m01-t05" title="Permanent link">&para;</a></h3>
+<p>React Native behavior differs on iOS and Android despite shared logic. Why test both?</p>
+<p>A. JavaScript removes all device risks</p>
+<p>B. Shared code guarantees identical behavior</p>
+<p>C. Only Android has OS policies</p>
+<p>D. Native components and dependencies can differ</p>
+<p><strong>Answer: D. Native components and dependencies can differ.</strong> Shared logic does not eliminate platform-specific behavior.</p>
+<h3 id="mcq-12-m01-t05">MCQ-12 — M01-T05<a class="headerlink" href="#mcq-12-m01-t05" title="Permanent link">&para;</a></h3>
+<p>Which evidence supports choosing an external UI locator for Flutter?</p>
+<p>A. Actual exposed semantics</p>
+<p>B. Package size</p>
+<p>C. Dart file extension alone</p>
+<p>D. Backend language</p>
+<p><strong>Answer: A. Actual exposed semantics.</strong> External automation depends on exposed interfaces.</p>
+<h3 id="mcq-13-m01-t06">MCQ-13 — M01-T06<a class="headerlink" href="#mcq-13-m01-t06" title="Permanent link">&para;</a></h3>
+<p>An APK contains a native shell and web payment screen. How should architecture be classified?</p>
+<p>A. At workflow level using implementation evidence</p>
+<p>B. As Flutter solely because it is cross-platform</p>
+<p>C. As web solely because payment uses HTTP</p>
+<p>D. As native solely because it is an APK</p>
+<p><strong>Answer: A. At workflow level using implementation evidence.</strong> Distribution format does not determine rendering architecture.</p>
+<h3 id="mcq-14-m01-t06">MCQ-14 — M01-T06<a class="headerlink" href="#mcq-14-m01-t06" title="Permanent link">&para;</a></h3>
+<p>A team must choose a driver for an unfamiliar screen. What comes first?</p>
+<p>A. Assume one context for the entire app</p>
+<p>B. Confirm the exposed interface and run feasibility checks</p>
+<p>C. Write hundreds of scripts first</p>
+<p>D. Select a driver by brand popularity</p>
+<p><strong>Answer: B. Confirm the exposed interface and run feasibility checks.</strong> Architecture evidence guides tool selection.</p>
+<h3 id="mcq-15-m02-t01">MCQ-15 — M02-T01<a class="headerlink" href="#mcq-15-m02-t01" title="Permanent link">&para;</a></h3>
+<p>A login passes on one phone. What is established?</p>
+<p>A. All security requirements satisfied</p>
+<p>B. Evidence for that tested configuration</p>
+<p>C. All devices supported</p>
+<p>D. Universal reliability</p>
+<p><strong>Answer: B. Evidence for that tested configuration.</strong> Coverage claims must match the tested scope.</p>
+<h3 id="mcq-16-m02-t01">MCQ-16 — M02-T01<a class="headerlink" href="#mcq-16-m02-t01" title="Permanent link">&para;</a></h3>
+<p>A requirement says a transfer must persist. What is a strong oracle?</p>
+<p>A. Button changes color</p>
+<p>B. No screenshot captured</p>
+<p>C. Authorized persisted transaction evidence</p>
+<p>D. Spinner disappears</p>
+<p><strong>Answer: C. Authorized persisted transaction evidence.</strong> The oracle must establish the intended business outcome.</p>
+<h3 id="mcq-17-m02-t02">MCQ-17 — M02-T02<a class="headerlink" href="#mcq-17-m02-t02" title="Permanent link">&para;</a></h3>
+<p>A mobile app loses focus during an incoming call. Which test dimension is relevant?</p>
+<p>A. Source formatting</p>
+<p>B. Desktop window title only</p>
+<p>C. Database schema naming</p>
+<p>D. Lifecycle interruption and recovery</p>
+<p><strong>Answer: D. Lifecycle interruption and recovery.</strong> Mobile OS interruptions can alter application state.</p>
+<h3 id="mcq-18-m02-t02">MCQ-18 — M02-T02<a class="headerlink" href="#mcq-18-m02-t02" title="Permanent link">&para;</a></h3>
+<p>A desktop browser test passes but a mobile browser form fails. What should QA investigate?</p>
+<p>A. Only desktop resolution</p>
+<p>B. Only server CPU</p>
+<p>C. Assume the mobile result is invalid</p>
+<p>D. Viewport and touch/input differences</p>
+<p><strong>Answer: D. Viewport and touch/input differences.</strong> Mobile browser behavior includes different input and layout conditions.</p>
+<h3 id="mcq-19-m02-t03">MCQ-19 — M02-T03<a class="headerlink" href="#mcq-19-m02-t03" title="Permanent link">&para;</a></h3>
+<p>A valid transaction succeeds but takes too long under agreed conditions. What failed?</p>
+<p>A. No requirement because transaction succeeded</p>
+<p>B. Only installation</p>
+<p>C. Only syntax</p>
+<p>D. Performance requirement</p>
+<p><strong>Answer: D. Performance requirement.</strong> Functional success does not establish non-functional quality.</p>
+<h3 id="mcq-20-m02-t03">MCQ-20 — M02-T03<a class="headerlink" href="#mcq-20-m02-t03" title="Permanent link">&para;</a></h3>
+<p>Large text hides a required confirmation control. Which concern is involved?</p>
+<p>A. Accessibility and usability</p>
+<p>B. Only build signing</p>
+<p>C. Only API serialization</p>
+<p>D. Only source control</p>
+<p><strong>Answer: A. Accessibility and usability.</strong> Users must be able to access critical controls under supported settings.</p>
+<h3 id="mcq-21-m02-t03">MCQ-21 — M02-T03<a class="headerlink" href="#mcq-21-m02-t03" title="Permanent link">&para;</a></h3>
+<p>A permission denial causes a crash. What should be checked?</p>
+<p>A. Ignore denial</p>
+<p>B. Only screen color</p>
+<p>C. Graceful handling and recovery</p>
+<p>D. Only happy-path response</p>
+<p><strong>Answer: C. Graceful handling and recovery.</strong> Permission failure is a meaningful functional and resilience condition.</p>
+<h3 id="mcq-22-m02-t04">MCQ-22 — M02-T04<a class="headerlink" href="#mcq-22-m02-t04" title="Permanent link">&para;</a></h3>
+<p>A new workflow changes daily and has unclear expected behavior. What is a sensible first step?</p>
+<p>A. Declare it untestable forever</p>
+<p>B. Automate every step immediately</p>
+<p>C. Skip all validation</p>
+<p>D. Exploratory testing and clarification of the oracle</p>
+<p><strong>Answer: D. Exploratory testing and clarification of the oracle.</strong> Automation benefits from stable expectations and observable outcomes.</p>
+<h3 id="mcq-23-m02-t04">MCQ-23 — M02-T04<a class="headerlink" href="#mcq-23-m02-t04" title="Permanent link">&para;</a></h3>
+<p>A stable API rule must be checked on every build. Which approach fits?</p>
+<p>A. Random clicking</p>
+<p>B. Repeatable automated assertions</p>
+<p>C. Manual screenshots only</p>
+<p>D. No test until release</p>
+<p><strong>Answer: B. Repeatable automated assertions.</strong> Stable frequent checks are good automation candidates.</p>
+<h3 id="mcq-24-m02-t05">MCQ-24 — M02-T05<a class="headerlink" href="#mcq-24-m02-t05" title="Permanent link">&para;</a></h3>
+<p>A test fails only when connectivity drops. What evidence is most useful?</p>
+<p>A. Only pass percentage</p>
+<p>B. Only test name</p>
+<p>C. Network state, build, device and observed recovery</p>
+<p>D. Only developer name</p>
+<p><strong>Answer: C. Network state, build, device and observed recovery.</strong> Contextual evidence supports reproduction and triage.</p>
+<h3 id="mcq-25-m02-t05">MCQ-25 — M02-T05<a class="headerlink" href="#mcq-25-m02-t05" title="Permanent link">&para;</a></h3>
+<p>Two parallel tests modify the same account. What risk is introduced?</p>
+<p>A. Test-data interference</p>
+<p>B. Elimination of flakiness</p>
+<p>C. Guaranteed performance improvement</p>
+<p>D. Automatic coverage increase</p>
+<p><strong>Answer: A. Test-data interference.</strong> Shared mutable state can make outcomes unreliable.</p>
+<h3 id="mcq-26-m02-t05">MCQ-26 — M02-T05<a class="headerlink" href="#mcq-26-m02-t05" title="Permanent link">&para;</a></h3>
+<p>A report contains a real customer token. What should QA do?</p>
+<p>A. Publish it for reproducibility</p>
+<p>B. Remove sensitive data and follow authorized handling procedures</p>
+<p>C. Ignore it if the test passed</p>
+<p>D. Copy it into every log</p>
+<p><strong>Answer: B. Remove sensitive data and follow authorized handling procedures.</strong> Evidence must protect credentials and customer data.</p>
+<h3 id="mcq-27-m02-t06">MCQ-27 — M02-T06<a class="headerlink" href="#mcq-27-m02-t06" title="Permanent link">&para;</a></h3>
+<p>A defect is fixed after triage. What should happen next?</p>
+<p>A. Confirm the fix and assess affected regression coverage</p>
+<p>B. Repeat only unrelated tests</p>
+<p>C. Close without evidence</p>
+<p>D. Reset all metrics</p>
+<p><strong>Answer: A. Confirm the fix and assess affected regression coverage.</strong> Confirmation and regression address different objectives.</p>
+<h3 id="mcq-28-m02-t06">MCQ-28 — M02-T06<a class="headerlink" href="#mcq-28-m02-t06" title="Permanent link">&para;</a></h3>
+<p>Production feedback reveals a previously missed device issue. What should QE do?</p>
+<p>A. Treat release as the end of QE</p>
+<p>B. Feed the finding into risk and test design</p>
+<p>C. Ignore unsupported assumptions</p>
+<p>D. Delete earlier evidence</p>
+<p><strong>Answer: B. Feed the finding into risk and test design.</strong> Feedback informs continuous improvement.</p>
+<h3 id="mcq-29-m02-t06">MCQ-29 — M02-T06<a class="headerlink" href="#mcq-29-m02-t06" title="Permanent link">&para;</a></h3>
+<p>A failure cannot be reproduced because the environment is unavailable. How report it?</p>
+<p>A. Automatically fixed</p>
+<p>B. Passed</p>
+<p>C. Excluded without explanation</p>
+<p>D. Blocked or unresolved with reason and evidence</p>
+<p><strong>Answer: D. Blocked or unresolved with reason and evidence.</strong> Unavailable evidence cannot establish success.</p>
+<h3 id="mcq-30-m03-t01">MCQ-30 — M03-T01<a class="headerlink" href="#mcq-30-m03-t01" title="Permanent link">&para;</a></h3>
+<p>Likelihood is 3 and impact is 2 on the illustrative scale. What is the score?</p>
+<p>A. 9, low</p>
+<p>B. 5, medium</p>
+<p>C. 6, high</p>
+<p>D. 1, high</p>
+<p><strong>Answer: C. 6, high.</strong> The approved example multiplies likelihood by impact; 6–9 is high.</p>
+<h3 id="mcq-31-m03-t01">MCQ-31 — M03-T01<a class="headerlink" href="#mcq-31-m03-t01" title="Permanent link">&para;</a></h3>
+<p>A mandatory security control has a low numerical risk score. What takes precedence?</p>
+<p>A. The number of UI tests</p>
+<p>B. Execution speed</p>
+<p>C. The score always</p>
+<p>D. The mandatory control</p>
+<p><strong>Answer: D. The mandatory control.</strong> Mandatory gates override illustrative risk rankings.</p>
+<h3 id="mcq-32-m03-t01">MCQ-32 — M03-T01<a class="headerlink" href="#mcq-32-m03-t01" title="Permanent link">&para;</a></h3>
+<p>A backup device is reserved because the lab may be unavailable. What risk is mitigated?</p>
+<p>A. Only transaction integrity</p>
+<p>B. Only product rendering risk</p>
+<p>C. No risk</p>
+<p>D. Project delivery risk</p>
+<p><strong>Answer: D. Project delivery risk.</strong> Lab availability affects delivery capacity.</p>
+<h3 id="mcq-33-m03-t02">MCQ-33 — M03-T02<a class="headerlink" href="#mcq-33-m03-t02" title="Permanent link">&para;</a></h3>
+<p>A duplicate-debit invariant must hold across repeated requests. Where is focused coverage strongest?</p>
+<p>A. Screenshot comparison alone</p>
+<p>B. Icon unit test</p>
+<p>C. Service integration with ledger assertions</p>
+<p>D. App launch smoke only</p>
+<p><strong>Answer: C. Service integration with ledger assertions.</strong> Service evidence directly tests the invariant.</p>
+<h3 id="mcq-34-m03-t02">MCQ-34 — M03-T02<a class="headerlink" href="#mcq-34-m03-t02" title="Permanent link">&para;</a></h3>
+<p>A pure amount-validation rule has many boundary cases. Which layer is efficient?</p>
+<p>A. Only exploratory sessions</p>
+<p>B. Only installation tests</p>
+<p>C. Focused unit tests</p>
+<p>D. Every case through full E2E</p>
+<p><strong>Answer: C. Focused unit tests.</strong> Pure logic is cheaply and precisely exercised at unit level.</p>
+<h3 id="mcq-35-m03-t02">MCQ-35 — M03-T02<a class="headerlink" href="#mcq-35-m03-t02" title="Permanent link">&para;</a></h3>
+<p>A team mandates exactly 70% unit tests for every app. What is the issue?</p>
+<p>A. Integration tests are prohibited</p>
+<p>B. No universal pyramid ratio applies</p>
+<p>C. All unit tests are invalid</p>
+<p>D. UI tests must always dominate</p>
+<p><strong>Answer: B. No universal pyramid ratio applies.</strong> Distribution depends on architecture, risks and feedback needs.</p>
+<h3 id="mcq-36-m03-t03">MCQ-36 — M03-T03<a class="headerlink" href="#mcq-36-m03-t03" title="Permanent link">&para;</a></h3>
+<p>A build cannot launch. What should happen before expensive regression?</p>
+<p>A. Investigate failed smoke and build viability</p>
+<p>B. Count blocked tests as passed</p>
+<p>C. Declare release ready</p>
+<p>D. Run all UI journeys anyway</p>
+<p><strong>Answer: A. Investigate failed smoke and build viability.</strong> Smoke checks establish basic viability.</p>
+<h3 id="mcq-37-m03-t03">MCQ-37 — M03-T03<a class="headerlink" href="#mcq-37-m03-t03" title="Permanent link">&para;</a></h3>
+<p>A beneficiary fix is confirmed. What additional testing is justified?</p>
+<p>A. Only unrelated settings</p>
+<p>B. Only store installation</p>
+<p>C. No other testing ever</p>
+<p>D. Regression of affected dependencies and critical invariants</p>
+<p><strong>Answer: D. Regression of affected dependencies and critical invariants.</strong> Confirmation does not establish absence of side effects.</p>
+<h3 id="mcq-38-m03-t03">MCQ-38 — M03-T03<a class="headerlink" href="#mcq-38-m03-t03" title="Permanent link">&para;</a></h3>
+<p>An exploratory session has a charter and timebox. What should it also produce?</p>
+<p>A. A guaranteed pass</p>
+<p>B. No evidence</p>
+<p>C. Only random taps</p>
+<p>D. Notes, findings and debrief</p>
+<p><strong>Answer: D. Notes, findings and debrief.</strong> Exploration is structured learning with evidence.</p>
+<h3 id="mcq-39-m03-t04">MCQ-39 — M03-T04<a class="headerlink" href="#mcq-39-m03-t04" title="Permanent link">&para;</a></h3>
+<p>Only two device slots are available. What guides selection?</p>
+<p>A. Identical models regardless of risk</p>
+<p>B. Newest phones only</p>
+<p>C. Random serial numbers</p>
+<p>D. Supported configurations, usage and risk</p>
+<p><strong>Answer: D. Supported configurations, usage and risk.</strong> Representative coverage is evidence-based.</p>
+<h3 id="mcq-40-m03-t04">MCQ-40 — M03-T04<a class="headerlink" href="#mcq-40-m03-t04" title="Permanent link">&para;</a></h3>
+<p>A biometric flow passes on a simulator. What remains important?</p>
+<p>A. Only change screen resolution</p>
+<p>B. Assume hardware behavior is proven</p>
+<p>C. Representative physical-device validation</p>
+<p>D. Remove all biometric checks</p>
+<p><strong>Answer: C. Representative physical-device validation.</strong> Simulated environments cannot establish all hardware interactions.</p>
+<h3 id="mcq-41-m03-t04">MCQ-41 — M03-T04<a class="headerlink" href="#mcq-41-m03-t04" title="Permanent link">&para;</a></h3>
+<p>Customer OS distribution is unavailable. What is appropriate?</p>
+<p>A. Invent usage percentages</p>
+<p>B. Test unsupported OS only</p>
+<p>C. Record uncertainty and use supported tiers provisionally</p>
+<p>D. Claim complete coverage</p>
+<p><strong>Answer: C. Record uncertainty and use supported tiers provisionally.</strong> Coverage assumptions must be transparent.</p>
+<h3 id="mcq-42-m03-t05">MCQ-42 — M03-T05<a class="headerlink" href="#mcq-42-m03-t05" title="Permanent link">&para;</a></h3>
+<p>Manual effort is 15 min/run, oversight 3, implementation 120. Break-even ignoring maintenance?</p>
+<p>A. 8 runs</p>
+<p>B. 10 runs</p>
+<p>C. 40 runs</p>
+<p>D. 12 runs</p>
+<p><strong>Answer: B. 10 runs.</strong> 120 divided by 12 equals 10.</p>
+<h3 id="mcq-43-m03-t05">MCQ-43 — M03-T05<a class="headerlink" href="#mcq-43-m03-t05" title="Permanent link">&para;</a></h3>
+<p>Manual effort is 10 min and automated oversight is 12 min per run. What is the simple labor break-even?</p>
+<p>A. 1 run</p>
+<p>B. 5 runs</p>
+<p>C. 12 runs</p>
+<p>D. None with positive implementation cost</p>
+<p><strong>Answer: D. None with positive implementation cost.</strong> Per-run savings are nonpositive.</p>
+<h3 id="mcq-44-m03-t05">MCQ-44 — M03-T05<a class="headerlink" href="#mcq-44-m03-t05" title="Permanent link">&para;</a></h3>
+<p>A critical scenario is hard to automate reliably. What is the best decision?</p>
+<p>A. Drop it because automation is difficult</p>
+<p>B. Retain meaningful manual coverage while improving testability</p>
+<p>C. Mark it automated without evidence</p>
+<p>D. Lower its risk score automatically</p>
+<p><strong>Answer: B. Retain meaningful manual coverage while improving testability.</strong> Business risk and automation feasibility are distinct.</p>
+<h3 id="mcq-45-m03-t06">MCQ-45 — M03-T06<a class="headerlink" href="#mcq-45-m03-t06" title="Permanent link">&para;</a></h3>
+<p>A 98% pass rate includes an unresolved duplicate-debit blocker. What is the recommendation?</p>
+<p>A. No-go if the mandatory integrity gate fails</p>
+<p>B. Go because percentage is high</p>
+<p>C. Ignore the defect</p>
+<p>D. Conditional go without authority</p>
+<p><strong>Answer: A. No-go if the mandatory integrity gate fails.</strong> Mandatory release gates cannot be overridden by aggregate pass rate.</p>
+<h3 id="mcq-46-m03-t06">MCQ-46 — M03-T06<a class="headerlink" href="#mcq-46-m03-t06" title="Permanent link">&para;</a></h3>
+<p>A nonmandatory exception is permitted. What is needed for conditional go?</p>
+<p>A. Documented mitigation, owner and authorized acceptance</p>
+<p>B. QA silently accepts risk</p>
+<p>C. Change the pass threshold afterward</p>
+<p>D. Delete the failing test</p>
+<p><strong>Answer: A. Documented mitigation, owner and authorized acceptance.</strong> Conditional release requires explicit governance.</p>
+<h3 id="mcq-47-m03-t06">MCQ-47 — M03-T06<a class="headerlink" href="#mcq-47-m03-t06" title="Permanent link">&para;</a></h3>
+<p>A critical device tier was not executed. What is the honest status?</p>
+<p>A. Automatically waived</p>
+<p>B. Coverage gap or blocked, assessed against exit criteria</p>
+<p>C. Passed by inference</p>
+<p>D. Not relevant to readiness</p>
+<p><strong>Answer: B. Coverage gap or blocked, assessed against exit criteria.</strong> Missing mandatory evidence must be visible.</p>
+<h3 id="mcq-48-m01-t03m03-t02">MCQ-48 — M01-T03/M03-T02<a class="headerlink" href="#mcq-48-m01-t03m03-t02" title="Permanent link">&para;</a></h3>
+<p>A hybrid payment journey has a stable service contract and risky native-web transition. What is balanced coverage?</p>
+<p>A. Only CSS snapshots</p>
+<p>B. Only native launch</p>
+<p>C. API contract checks plus selected transition UI checks</p>
+<p>D. All cases through UI only</p>
+<p><strong>Answer: C. API contract checks plus selected transition UI checks.</strong> Layer allocation should reflect architecture and risk.</p>
+<h3 id="mcq-49-m02-t05m03-t04">MCQ-49 — M02-T05/M03-T04<a class="headerlink" href="#mcq-49-m02-t05m03-t04" title="Permanent link">&para;</a></h3>
+<p>A crash appears on a supported older OS only. What should change?</p>
+<p>A. Remove older OS without approval</p>
+<p>B. Ignore because latest passes</p>
+<p>C. Risk register and representative device regression</p>
+<p>D. Only increase unit test count</p>
+<p><strong>Answer: C. Risk register and representative device regression.</strong> Observed configuration-specific failures inform coverage.</p>
+<h3 id="mcq-50-m01-t04m03-t06">MCQ-50 — M01-T04/M03-T06<a class="headerlink" href="#mcq-50-m01-t04m03-t06" title="Permanent link">&para;</a></h3>
+<p>A PWA update leaves stale transaction history in a supported browser. What evidence supports readiness?</p>
+<p>A. Cache recovery and correct history on affected supported configurations</p>
+<p>B. Only successful native app login</p>
+<p>C. Only a high overall pass rate</p>
+<p>D. Only a new build number</p>
+<p><strong>Answer: A. Cache recovery and correct history on affected supported configurations.</strong> Release evidence must address the actual architecture-specific risk.</p>
+<h2 id="b-integrated-practical-scenarios">B. Integrated practical scenarios<a class="headerlink" href="#b-integrated-practical-scenarios" title="Permanent link">&para;</a></h2>
+<p>Score each solution 0–4: one point per relevant action in the reference solution (or equivalent justified action).</p>
+<h3 id="pra-01-hybrid-onboarding">PRA-01 — Hybrid onboarding<a class="headerlink" href="#pra-01-hybrid-onboarding" title="Permanent link">&para;</a></h3>
+<p>Native camera and embedded consent form; permission denied and consent submission times out.</p>
+<p><strong>Reference solution:</strong> Confirm native/web boundaries; cover camera denial and recovery on devices; validate consent contract and timeout at service layer; verify transition and persisted consent with synthetic data.</p>
+<h3 id="pra-02-pwa-stale-history">PRA-02 — PWA stale history<a class="headerlink" href="#pra-02-pwa-stale-history" title="Permanent link">&para;</a></h3>
+<p>A supported browser shows old history after deployment.</p>
+<p><strong>Reference solution:</strong> Record browser/build and cache state; reproduce update with authorized data; test service-worker cache invalidation and fresh service response; require correct history on affected configuration before release.</p>
+<h3 id="pra-03-shared-code-checkout">PRA-03 — Shared-code checkout<a class="headerlink" href="#pra-03-shared-code-checkout" title="Permanent link">&para;</a></h3>
+<p>Flutter or React Native checkout differs on Android and iOS.</p>
+<p><strong>Reference solution:</strong> Confirm actual framework and exposed interfaces; isolate shared price logic in focused tests; test native dependencies on both platforms; select representative UI journeys and document gaps.</p>
+<h3 id="pra-04-interrupted-transfer">PRA-04 — Interrupted transfer<a class="headerlink" href="#pra-04-interrupted-transfer" title="Permanent link">&para;</a></h3>
+<p>Network drops after submission; retry may duplicate debit.</p>
+<p><strong>Reference solution:</strong> Score likelihood 2 and impact 3 = 6 high; test repeated idempotency key and ledger invariant at service layer; validate client recovery on representative devices; block release if mandatory integrity fails.</p>
+<h3 id="pra-05-limited-devices">PRA-05 — Limited devices<a class="headerlink" href="#pra-05-limited-devices" title="Permanent link">&para;</a></h3>
+<p>Only three slots for supported Android and iOS configurations.</p>
+<p><strong>Reference solution:</strong> Obtain supported list and usage evidence; choose minimum/common/newest tiers across platforms as risk permits; prioritize known hardware issues; document uncovered combinations and reserve additional capacity if mandatory.</p>
+<h3 id="pra-06-regression-window">PRA-06 — Regression window<a class="headerlink" href="#pra-06-regression-window" title="Permanent link">&para;</a></h3>
+<p>A beneficiary fix lands with 45 minutes remaining.</p>
+<p><strong>Reference solution:</strong> Run smoke; confirm original defect; prioritize beneficiary and transfer dependency regression; parallelize isolated API and UI checks; report blocked coverage and escalate mandatory gaps.</p>
+<h3 id="pra-07-automation-economics">PRA-07 — Automation economics<a class="headerlink" href="#pra-07-automation-economics" title="Permanent link">&para;</a></h3>
+<p>Manual 18 min, oversight 3 min, implementation 150 min, maintenance 90 min, 24 runs.</p>
+<p><strong>Reference solution:</strong> Manual 432 min; automated 312 min; net 120 min; break-even ceil(240/15)=16 runs; include infrastructure and uncertainty before choosing automation.</p>
+<h3 id="pra-08-flaky-shared-account">PRA-08 — Flaky shared account<a class="headerlink" href="#pra-08-flaky-shared-account" title="Permanent link">&para;</a></h3>
+<p>Parallel tests fail intermittently on the same account.</p>
+<p><strong>Reference solution:</strong> Capture timestamps, build and account aliases; isolate mutable data; compare sequential and parallel results; distinguish product concurrency defect from test interference and rerun with evidence.</p>
+<h3 id="pra-09-accessibility-release-gap">PRA-09 — Accessibility release gap<a class="headerlink" href="#pra-09-accessibility-release-gap" title="Permanent link">&para;</a></h3>
+<p>Large text hides the confirmation button on a supported phone.</p>
+<p><strong>Reference solution:</strong> Record device and text setting; reproduce with meaningful oracle; prioritize based on blocked workflow and mandatory accessibility criteria; confirm fix and regress representative layouts.</p>
+<h3 id="pra-10-release-recommendation">PRA-10 — Release recommendation<a class="headerlink" href="#pra-10-release-recommendation" title="Permanent link">&para;</a></h3>
+<p>47 of 50 checks pass; one mandatory integrity failure and two blocked device checks.</p>
+<p><strong>Reference solution:</strong> Report 47 passed, 1 failed, 2 blocked; do not count blocked as passed; recommend no-go under mandatory gate; assign mitigation and reassess with evidence and release authority.</p>
+<h2 id="c-interview-preparation">C. Interview preparation<a class="headerlink" href="#c-interview-preparation" title="Permanent link">&para;</a></h2>
+<p>Estimated delivery: 40 seconds per answer (20 seconds each point); adapt naturally. No measured speaking-time validation.</p>
+<h3 id="int-01-how-do-you-classify-an-unfamiliar-mobile-workflow">INT-01 — How do you classify an unfamiliar mobile workflow?<a class="headerlink" href="#int-01-how-do-you-classify-an-unfamiliar-mobile-workflow" title="Permanent link">&para;</a></h3>
+<p><strong>Interview-ready answer (40 sec):</strong>
+- 20 sec — I first obtain build and developer evidence, then inspect authorized UI interfaces.
+- 20 sec — I classify each workflow rather than relying on the package format, and validate driver feasibility before committing to automation.</p>
+<h3 id="int-02-how-do-you-test-a-hybrid-app">INT-02 — How do you test a hybrid app?<a class="headerlink" href="#int-02-how-do-you-test-a-hybrid-app" title="Permanent link">&para;</a></h3>
+<p><strong>Interview-ready answer (40 sec):</strong>
+- 20 sec — I separate native shell, embedded web content and bridge responsibilities.
+- 20 sec — I cover transitions, permission failures and service outcomes, using DOM automation only where inspection is supported.</p>
+<h3 id="int-03-how-do-you-test-a-pwa-update">INT-03 — How do you test a PWA update?<a class="headerlink" href="#int-03-how-do-you-test-a-pwa-update" title="Permanent link">&para;</a></h3>
+<p><strong>Interview-ready answer (40 sec):</strong>
+- 20 sec — I identify supported browsers, manifest behavior and service-worker caching.
+- 20 sec — I validate fresh and cached responses, authentication and offline recovery, without assuming installation support is universal.</p>
+<h3 id="int-04-how-do-you-test-shared-code-apps">INT-04 — How do you test shared-code apps?<a class="headerlink" href="#int-04-how-do-you-test-shared-code-apps" title="Permanent link">&para;</a></h3>
+<p><strong>Interview-ready answer (40 sec):</strong>
+- 20 sec — I use focused checks for shared logic and confirm actual UI semantics.
+- 20 sec — I retain platform-specific integration and representative device journeys because shared code does not eliminate native differences.</p>
+<h3 id="int-05-what-makes-a-mobile-test-oracle-reliable">INT-05 — What makes a mobile test oracle reliable?<a class="headerlink" href="#int-05-what-makes-a-mobile-test-oracle-reliable" title="Permanent link">&para;</a></h3>
+<p><strong>Interview-ready answer (40 sec):</strong>
+- 20 sec — I define the intended business outcome and the authorized evidence that proves it.
+- 20 sec — For a transfer, a success message alone is insufficient; I verify persisted transaction state through a suitable independent interface.</p>
+<h3 id="int-06-how-do-mobile-and-desktop-testing-differ">INT-06 — How do mobile and desktop testing differ?<a class="headerlink" href="#int-06-how-do-mobile-and-desktop-testing-differ" title="Permanent link">&para;</a></h3>
+<p><strong>Interview-ready answer (40 sec):</strong>
+- 20 sec — Mobile adds lifecycle interruptions, permissions, hardware and variable connectivity.
+- 20 sec — I combine these with viewport and input coverage, while retaining common functional and service assertions.</p>
+<h3 id="int-07-how-do-you-balance-functional-and-non-functional-tests">INT-07 — How do you balance functional and non-functional tests?<a class="headerlink" href="#int-07-how-do-you-balance-functional-and-non-functional-tests" title="Permanent link">&para;</a></h3>
+<p><strong>Interview-ready answer (40 sec):</strong>
+- 20 sec — I map business workflows to functional outcomes and agreed quality constraints.
+- 20 sec — I validate performance, accessibility and resilience independently because a successful transaction can still fail a quality requirement.</p>
+<h3 id="int-08-when-do-you-choose-manual-testing">INT-08 — When do you choose manual testing?<a class="headerlink" href="#int-08-when-do-you-choose-manual-testing" title="Permanent link">&para;</a></h3>
+<p><strong>Interview-ready answer (40 sec):</strong>
+- 20 sec — I use exploration for uncertain behavior, usability and changing requirements.
+- 20 sec — I automate stable repeatable assertions when data and outcomes are controllable, retaining manual coverage for critical infeasible scenarios.</p>
+<h3 id="int-09-how-do-you-investigate-intermittent-mobile-failures">INT-09 — How do you investigate intermittent mobile failures?<a class="headerlink" href="#int-09-how-do-you-investigate-intermittent-mobile-failures" title="Permanent link">&para;</a></h3>
+<p><strong>Interview-ready answer (40 sec):</strong>
+- 20 sec — I capture build, device, OS, network and test-data context.
+- 20 sec — I isolate dependencies and compare controlled runs before attributing failure to the app or automation.</p>
+<h3 id="int-10-how-does-qe-support-the-release-lifecycle">INT-10 — How does QE support the release lifecycle?<a class="headerlink" href="#int-10-how-does-qe-support-the-release-lifecycle" title="Permanent link">&para;</a></h3>
+<p><strong>Interview-ready answer (40 sec):</strong>
+- 20 sec — I participate in requirements, risk planning, design and evidence collection.
+- 20 sec — I communicate defects and residual risk at release and feed production findings into future coverage.</p>
+<h3 id="int-11-how-do-you-use-risk-scores">INT-11 — How do you use risk scores?<a class="headerlink" href="#int-11-how-do-you-use-risk-scores" title="Permanent link">&para;</a></h3>
+<p><strong>Interview-ready answer (40 sec):</strong>
+- 20 sec — I identify failure modes and agree likelihood and impact with stakeholders.
+- 20 sec — I use scores to prioritize coverage, but mandatory controls override numerical rankings and residual risk is reassessed.</p>
+<h3 id="int-12-how-do-you-design-test-layers">INT-12 — How do you design test layers?<a class="headerlink" href="#int-12-how-do-you-design-test-layers" title="Permanent link">&para;</a></h3>
+<p><strong>Interview-ready answer (40 sec):</strong>
+- 20 sec — I place pure rules in focused tests and boundary contracts in integration tests.
+- 20 sec — I reserve selected UI journeys for client behavior and end-to-end confidence; there is no universal ratio.</p>
+<h3 id="int-13-how-do-you-select-regression-suites">INT-13 — How do you select regression suites?<a class="headerlink" href="#int-13-how-do-you-select-regression-suites" title="Permanent link">&para;</a></h3>
+<p><strong>Interview-ready answer (40 sec):</strong>
+- 20 sec — I establish build viability with smoke and confirm the changed behavior.
+- 20 sec — I select affected dependencies and critical invariants for regression, then communicate any remaining gaps.</p>
+<h3 id="int-14-how-do-you-choose-device-coverage">INT-14 — How do you choose device coverage?<a class="headerlink" href="#int-14-how-do-you-choose-device-coverage" title="Permanent link">&para;</a></h3>
+<p><strong>Interview-ready answer (40 sec):</strong>
+- 20 sec — I start with supported OS versions, usage evidence and known hardware risks.
+- 20 sec — I select representative tiers and physical devices for hardware interactions, documenting missing coverage.</p>
+<h3 id="int-15-how-do-you-evaluate-automation-roi">INT-15 — How do you evaluate automation ROI?<a class="headerlink" href="#int-15-how-do-you-evaluate-automation-roi" title="Permanent link">&para;</a></h3>
+<p><strong>Interview-ready answer (40 sec):</strong>
+- 20 sec — I compare manual labor with implementation, oversight and maintenance effort.
+- 20 sec — I calculate break-even only when per-run savings are positive, and include infrastructure and investigation costs before deciding.</p>
+<h3 id="int-16-how-do-you-handle-limited-release-time">INT-16 — How do you handle limited release time?<a class="headerlink" href="#int-16-how-do-you-handle-limited-release-time" title="Permanent link">&para;</a></h3>
+<p><strong>Interview-ready answer (40 sec):</strong>
+- 20 sec — I prioritize mandatory controls and high-risk workflows, then run independent checks concurrently where isolated.
+- 20 sec — I communicate unexecuted coverage explicitly rather than treating a shortened suite as full regression.</p>
+<h3 id="int-17-how-do-you-prevent-duplicate-financial-transactions">INT-17 — How do you prevent duplicate financial transactions?<a class="headerlink" href="#int-17-how-do-you-prevent-duplicate-financial-transactions" title="Permanent link">&para;</a></h3>
+<p><strong>Interview-ready answer (40 sec):</strong>
+- 20 sec — I test the service invariant using repeated requests with the same idempotency key.
+- 20 sec — I also validate client timeout recovery and independent ledger evidence, treating an unresolved mandatory integrity failure as a blocker.</p>
+<h3 id="int-18-what-are-entry-and-exit-criteria">INT-18 — What are entry and exit criteria?<a class="headerlink" href="#int-18-what-are-entry-and-exit-criteria" title="Permanent link">&para;</a></h3>
+<p><strong>Interview-ready answer (40 sec):</strong>
+- 20 sec — Entry criteria establish build, environment, data and device readiness.
+- 20 sec — Exit criteria define required evidence and defect disposition; blocked mandatory tests prevent an unsupported readiness claim.</p>
+<h3 id="int-19-how-do-you-recommend-conditional-release">INT-19 — How do you recommend conditional release?<a class="headerlink" href="#int-19-how-do-you-recommend-conditional-release" title="Permanent link">&para;</a></h3>
+<p><strong>Interview-ready answer (40 sec):</strong>
+- 20 sec — I distinguish mandatory gates from explicitly permitted exceptions.
+- 20 sec — I document residual risk, mitigation, owner and authorized acceptance; QA recommends while the accountable authority decides.</p>
+<h3 id="int-20-how-do-you-improve-strategy-after-release">INT-20 — How do you improve strategy after release?<a class="headerlink" href="#int-20-how-do-you-improve-strategy-after-release" title="Permanent link">&para;</a></h3>
+<p><strong>Interview-ready answer (40 sec):</strong>
+- 20 sec — I review authorized post-release signals and compare them with the original risk assumptions.
+- 20 sec — I update device coverage, regression selection and testability priorities based on evidence, not merely pass percentages.</p>
+<p>Interview timings are estimates; scenarios are hypothetical.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "navigation.instant", "navigation.tracking", "navigation.indexes", "toc.follow"], "search": "../../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

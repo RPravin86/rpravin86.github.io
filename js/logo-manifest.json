@@ -1,0 +1,43 @@
+{
+  "description": "Remote logo mappings: user-approved choices plus unchanged existing candidates; browser/network validation still required.",
+  "approved_or_retained": {
+    "Java": "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/java/java-original.svg",
+    "Selenium": "https://raw.githubusercontent.com/SeleniumHQ/selenium/trunk/common/images/selenium_logo_mark_green.svg",
+    "Selenium WebDriver": "https://raw.githubusercontent.com/SeleniumHQ/selenium/trunk/common/images/selenium_logo_mark_green.svg",
+    "Selenium Grid": "https://www.selenium.dev/images/logos/grid.svg",
+    "Appium": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/appium.svg",
+    "Appium 2": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/appium.svg",
+    "Android": "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/android/android-original.svg",
+    "Swagger/OpenAPI": "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/swagger/swagger-original.svg",
+    "Cucumber": "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/cucumber/cucumber-plain.svg",
+    "Jenkins": "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/jenkins/jenkins-original.svg",
+    "GitHub Actions": "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/githubactions/githubactions-original.svg",
+    "Maven": "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/maven/maven-original.svg",
+    "Git": "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/git/git-original.svg",
+    "BrowserStack": "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/browserstack/browserstack-original.svg",
+    "Sauce Labs": "https://cdn.jsdelivr.net/npm/@ticnob/icons@1/icons/saucelabs.svg",
+    "Log4j2": "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/apache/apache-original.svg",
+    "Playwright": "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/playwright/playwright-original.svg",
+    "JavaScript/TypeScript": "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/javascript/javascript-original.svg",
+    "Docker": "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/docker/docker-original.svg",
+    "Confluence": "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/confluence/confluence-original.svg",
+    "Jira": "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/jira/jira-original.svg",
+    "IntelliJ IDEA": "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/intellij/intellij-original.svg",
+    "Android Studio": "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/androidstudio/androidstudio-original.svg",
+    "Xcode": "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/xcode/xcode-original.svg",
+    "Postman": "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/postman/postman-original.svg",
+    "REST Assured": "https://raw.githubusercontent.com/rest-assured/rest-assured/master/rest-assured-logo-green.png",
+    "Appium Inspector": "https://raw.githubusercontent.com/appium/appium-inspector/main/docs/assets/images/icon.png",
+    "iOS": "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/apple/apple-original.svg"
+  },
+  "skipped_no_new_logo": [
+    "TestNG",
+    "Allure",
+    "Perfecto",
+    "Extent Reports",
+    "UiAutomator2",
+    "XCUITest",
+    "JSON Schema Validation"
+  ],
+  "theme_note": "iOS Apple black SVG displayed on a white tile; other artwork should be checked in both themes."
+}

@@ -1,0 +1,4553 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Technical documentation for QA Automation Engineers">
+      
+      
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../../rest-assured/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+    
+    
+      
+        <title>01 - Appium Architecture & Fundamentals - QA Automation Knowledge Hub</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#1-introduction-to-appium" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="QA Automation Knowledge Hub" class="md-header__button md-logo" aria-label="QA Automation Knowledge Hub" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            QA Automation Knowledge Hub
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              01 - Appium Architecture & Fundamentals
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../java/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Java
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../selenium/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Selenium
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Appium
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../rest-assured/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  REST Assured
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../playwright/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Playwright
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../github-actions/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  GitHub Actions
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../ci-cd/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  CI/CD
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../mobile-automation-engineering/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Mobile Automation Engineering
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="QA Automation Knowledge Hub" class="md-nav__button md-logo" aria-label="QA Automation Knowledge Hub" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    QA Automation Knowledge Hub
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../java/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Java
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Java
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../selenium/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Selenium
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Selenium
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appium
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Appium
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    01 - Appium Architecture & Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    01 - Appium Architecture & Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-introduction-to-appium" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Introduction to Appium
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Introduction to Appium">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#high-level-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        High-level overview
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-how-appium-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. How Appium Works
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-appium-2-architecture-internals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Appium 2 Architecture &amp; Internals
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Appium 2 Architecture &amp; Internals">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#android-execution-path" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Android execution path
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ios-execution-path" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        iOS execution path
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-appium-1-vs-appium-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Appium 1 vs Appium 2
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Appium 1 vs Appium 2">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#important-migration-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Important migration changes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-appium-ecosystem-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Appium Ecosystem &amp; Dependencies
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Appium Ecosystem &amp; Dependencies">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#java-dependency" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Java dependency
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-installation-environment-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Installation &amp; Environment Setup
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Installation &amp; Environment Setup">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-install-common-prerequisites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 Install common prerequisites
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-configure-android" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Configure Android
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-configure-ios-macos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 Configure iOS (macOS)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-verify-the-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4 Verify the server
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-managing-drivers-plugins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Managing Drivers &amp; Plugins
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Managing Drivers &amp; Plugins">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#driver-cli" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Driver CLI
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#plugin-cli" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plugin CLI
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#appium_home" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        APPIUM_HOME
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-starting-managing-the-appium-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Starting &amp; Managing the Appium Server
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Starting &amp; Managing the Appium Server">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-command-line-startup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1 Command-line startup
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-programmatic-startup-from-java" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2 Programmatic startup from Java
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#server-vs-session-lifecycle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Server vs session lifecycle
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-w3c-webdriver-protocol" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. W3C WebDriver Protocol
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. W3C WebDriver Protocol">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#91-session-creation-request" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1 Session creation request
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#92-element-lookup-and-click" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.2 Element lookup and click
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#93-legacy-protocol-comparison" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.3 Legacy protocol comparison
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-session-creation-command-execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Session Creation &amp; Command Execution
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. Session Creation &amp; Command Execution">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#101-androiddriver-with-uiautomator2options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.1 AndroidDriver with UiAutomator2Options
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#102-iosdriver-with-xcuitestoptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.2 IOSDriver with XCUITestOptions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#103-common-capability-choices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.3 Common capability choices
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#104-testng-lifecycle-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.4 TestNG lifecycle example
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-common-problems-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Common Problems &amp; Troubleshooting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Common Problems &amp; Troubleshooting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#111-quick-diagnostic-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.1 Quick diagnostic table
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#112-android-diagnostic-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.2 Android diagnostic commands
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#113-ios-diagnostic-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.3 iOS diagnostic commands
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#114-element-synchronization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.4 Element synchronization
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#115-capture-failure-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.5 Capture failure evidence
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-frequently-asked-questions-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Frequently Asked Questions &amp; References
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12. Frequently Asked Questions &amp; References">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#frequently-asked-questions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Frequently asked questions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#official-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Official references
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../rest-assured/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    REST Assured
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    REST Assured
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../playwright/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Playwright
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Playwright
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../github-actions/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitHub Actions
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    GitHub Actions
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../ci-cd/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CI/CD
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CI/CD
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../mobile-automation-engineering/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mobile Automation Engineering
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Mobile Automation Engineering
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../mobile-automation-engineering/01-mobile-testing-fundamentals/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    01 — Mobile Testing Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9_2" id="__nav_9_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    01 — Mobile Testing Fundamentals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_2_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../mobile-automation-engineering/01-mobile-testing-fundamentals/phase-01-foundations/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phase 01 — Foundations
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9_2_2" id="__nav_9_2_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_9_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Phase 01 — Foundations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_2_2_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../mobile-automation-engineering/01-mobile-testing-fundamentals/phase-01-foundations/module-01-mobile-applications/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    M01 — Introduction to Mobile Applications
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9_2_2_2" id="__nav_9_2_2_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_9_2_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_2_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    M01 — Introduction to Mobile Applications
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mobile-automation-engineering/01-mobile-testing-fundamentals/phase-01-foundations/module-01-mobile-applications/assessments/coding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coding
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mobile-automation-engineering/01-mobile-testing-fundamentals/phase-01-foundations/module-01-mobile-applications/assessments/mcq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mcq
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mobile-automation-engineering/01-mobile-testing-fundamentals/phase-01-foundations/module-01-mobile-applications/assessments/scenarios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scenarios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mobile-automation-engineering/01-mobile-testing-fundamentals/phase-01-foundations/module-01-mobile-applications/hands-on/lab-01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 01
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mobile-automation-engineering/01-mobile-testing-fundamentals/phase-01-foundations/module-01-mobile-applications/interview/questions-and-answers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Questions And Answers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_2_2_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../mobile-automation-engineering/01-mobile-testing-fundamentals/phase-01-foundations/module-02-testing-fundamentals/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    M02 — Mobile Testing Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9_2_2_3" id="__nav_9_2_2_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_9_2_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_2_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    M02 — Mobile Testing Fundamentals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mobile-automation-engineering/01-mobile-testing-fundamentals/phase-01-foundations/module-02-testing-fundamentals/assessments/assessment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assessment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mobile-automation-engineering/01-mobile-testing-fundamentals/phase-01-foundations/module-02-testing-fundamentals/hands-on/lab-01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 01
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mobile-automation-engineering/01-mobile-testing-fundamentals/phase-01-foundations/module-02-testing-fundamentals/interview/questions-and-answers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Questions And Answers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_2_2_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../mobile-automation-engineering/01-mobile-testing-fundamentals/phase-01-foundations/module-03-testing-strategy/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    M03 — Mobile Testing Strategy
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9_2_2_4" id="__nav_9_2_2_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_9_2_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_2_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    M03 — Mobile Testing Strategy
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mobile-automation-engineering/01-mobile-testing-fundamentals/phase-01-foundations/module-03-testing-strategy/assessments/assessment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assessment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mobile-automation-engineering/01-mobile-testing-fundamentals/phase-01-foundations/module-03-testing-strategy/hands-on/lab-01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 01
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mobile-automation-engineering/01-mobile-testing-fundamentals/phase-01-foundations/module-03-testing-strategy/interview/questions-and-answers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Questions And Answers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mobile-automation-engineering/01-mobile-testing-fundamentals/phase-01-foundations/assessments/phase-01-assessment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phase Consolidation Assessment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_2_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../mobile-automation-engineering/01-mobile-testing-fundamentals/phase-02-operating-systems/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phase 02 — Mobile Operating Systems & Architecture
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9_2_3" id="__nav_9_2_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_9_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Phase 02 — Mobile Operating Systems & Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_2_3_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../mobile-automation-engineering/01-mobile-testing-fundamentals/phase-02-operating-systems/module-01-android-architecture/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    M01 — Android Architecture & Internals
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9_2_3_2" id="__nav_9_2_3_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_9_2_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_2_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    M01 — Android Architecture & Internals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mobile-automation-engineering/01-mobile-testing-fundamentals/phase-02-operating-systems/module-01-android-architecture/assessments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assessment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mobile-automation-engineering/01-mobile-testing-fundamentals/phase-02-operating-systems/module-01-android-architecture/hands-on/lab-01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 01
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mobile-automation-engineering/01-mobile-testing-fundamentals/phase-02-operating-systems/module-01-android-architecture/hands-on/lab-02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 02
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mobile-automation-engineering/01-mobile-testing-fundamentals/phase-02-operating-systems/module-01-android-architecture/interview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_2_3_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../mobile-automation-engineering/01-mobile-testing-fundamentals/phase-02-operating-systems/module-02-ios-architecture/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    M02 — iOS Architecture & Internals
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9_2_3_3" id="__nav_9_2_3_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_9_2_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_2_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    M02 — iOS Architecture & Internals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mobile-automation-engineering/01-mobile-testing-fundamentals/phase-02-operating-systems/module-02-ios-architecture/assessments/ios-architecture-assessment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assessment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mobile-automation-engineering/01-mobile-testing-fundamentals/phase-02-operating-systems/module-02-ios-architecture/hands-on/ios-architecture-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mobile-automation-engineering/01-mobile-testing-fundamentals/phase-02-operating-systems/module-02-ios-architecture/interview/ios-architecture-interview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_2_3_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../mobile-automation-engineering/01-mobile-testing-fundamentals/phase-02-operating-systems/module-03-android-vs-ios/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    M03 — Android vs iOS Platform Engineering
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9_2_3_4" id="__nav_9_2_3_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_9_2_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_2_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    M03 — Android vs iOS Platform Engineering
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mobile-automation-engineering/01-mobile-testing-fundamentals/phase-02-operating-systems/module-03-android-vs-ios/assessments/android-ios-platform-assessment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assessment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mobile-automation-engineering/01-mobile-testing-fundamentals/phase-02-operating-systems/module-03-android-vs-ios/hands-on/android-ios-platform-diagnostics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mobile-automation-engineering/01-mobile-testing-fundamentals/phase-02-operating-systems/module-03-android-vs-ios/interview/android-ios-platform-interviews/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_2_3_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_9_2_3_5" id="__nav_9_2_3_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Consolidated Assessment
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_9_2_3_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_2_3_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Consolidated Assessment
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mobile-automation-engineering/01-mobile-testing-fundamentals/phase-02-operating-systems/assessments/phase-02-mcq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCQs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mobile-automation-engineering/01-mobile-testing-fundamentals/phase-02-operating-systems/assessments/phase-02-practical/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practicals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mobile-automation-engineering/01-mobile-testing-fundamentals/phase-02-operating-systems/assessments/phase-02-interview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interview Questions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-introduction-to-appium" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Introduction to Appium
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Introduction to Appium">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#high-level-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        High-level overview
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-how-appium-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. How Appium Works
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-appium-2-architecture-internals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Appium 2 Architecture &amp; Internals
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Appium 2 Architecture &amp; Internals">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#android-execution-path" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Android execution path
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ios-execution-path" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        iOS execution path
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-appium-1-vs-appium-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Appium 1 vs Appium 2
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Appium 1 vs Appium 2">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#important-migration-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Important migration changes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-appium-ecosystem-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Appium Ecosystem &amp; Dependencies
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Appium Ecosystem &amp; Dependencies">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#java-dependency" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Java dependency
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-installation-environment-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Installation &amp; Environment Setup
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Installation &amp; Environment Setup">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-install-common-prerequisites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 Install common prerequisites
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-configure-android" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Configure Android
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-configure-ios-macos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 Configure iOS (macOS)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-verify-the-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4 Verify the server
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-managing-drivers-plugins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Managing Drivers &amp; Plugins
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Managing Drivers &amp; Plugins">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#driver-cli" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Driver CLI
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#plugin-cli" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plugin CLI
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#appium_home" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        APPIUM_HOME
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-starting-managing-the-appium-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Starting &amp; Managing the Appium Server
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Starting &amp; Managing the Appium Server">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-command-line-startup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1 Command-line startup
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-programmatic-startup-from-java" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2 Programmatic startup from Java
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#server-vs-session-lifecycle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Server vs session lifecycle
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-w3c-webdriver-protocol" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. W3C WebDriver Protocol
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. W3C WebDriver Protocol">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#91-session-creation-request" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1 Session creation request
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#92-element-lookup-and-click" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.2 Element lookup and click
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#93-legacy-protocol-comparison" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.3 Legacy protocol comparison
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-session-creation-command-execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Session Creation &amp; Command Execution
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. Session Creation &amp; Command Execution">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#101-androiddriver-with-uiautomator2options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.1 AndroidDriver with UiAutomator2Options
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#102-iosdriver-with-xcuitestoptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.2 IOSDriver with XCUITestOptions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#103-common-capability-choices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.3 Common capability choices
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#104-testng-lifecycle-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.4 TestNG lifecycle example
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-common-problems-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Common Problems &amp; Troubleshooting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Common Problems &amp; Troubleshooting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#111-quick-diagnostic-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.1 Quick diagnostic table
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#112-android-diagnostic-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.2 Android diagnostic commands
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#113-ios-diagnostic-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.3 iOS diagnostic commands
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#114-element-synchronization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.4 Element synchronization
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#115-capture-failure-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.5 Capture failure evidence
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-frequently-asked-questions-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Frequently Asked Questions &amp; References
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12. Frequently Asked Questions &amp; References">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#frequently-asked-questions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Frequently asked questions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#official-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Official references
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="appium-2-architecture-installation-internals">Appium 2 — Architecture, Installation &amp; Internals<a class="headerlink" href="#appium-2-architecture-installation-internals" title="Permanent link">&para;</a></h1>
+<p>Appium is an open-source automation framework for testing applications on mobile devices. This guide explains its architecture, Android and iOS execution paths, dependencies, installation, session management, WebDriver communication, and troubleshooting. Examples use <strong>Java</strong>, <strong>Appium 2</strong>, and the <strong>Appium Java Client</strong>.</p>
+<blockquote>
+<p><strong>Version scope:</strong> This article targets Appium <strong>2.x</strong>. Appium core, platform drivers, Java Client, Selenium, Node.js, Android SDK, and Xcode have independent release cycles. Choose mutually compatible versions rather than assuming the latest version of every component will work together. Example application identifiers and device IDs are placeholders.</p>
+</blockquote>
+<h2 id="1-introduction-to-appium">1. Introduction to Appium<a class="headerlink" href="#1-introduction-to-appium" title="Permanent link">&para;</a></h2>
+<p>Appium automates <strong>native</strong>, <strong>hybrid</strong>, and <strong>mobile web</strong> applications using a WebDriver-based client–server architecture. Tests can be written in Java, Python, JavaScript, and other supported languages. Appium runs against real devices as well as Android emulators and iOS simulators; it is <strong>not</strong> itself an emulator.</p>
+<table>
+<thead>
+<tr>
+<th>Application type</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Native</td>
+<td>Application built for Android or iOS</td>
+<td>Installed banking application</td>
+</tr>
+<tr>
+<td>Hybrid</td>
+<td>Native application with embedded web content</td>
+<td>App with a WebView-based form</td>
+</tr>
+<tr>
+<td>Mobile web</td>
+<td>Website accessed through a mobile browser</td>
+<td>Website in Chrome or Safari</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Key characteristics:</strong> platform-specific drivers, reusable client APIs, WebDriver-based commands, device and simulator support, and extensibility through drivers and plugins. Application source code is generally not required, although accessible and stable element identifiers greatly improve test reliability.</p>
+<h3 id="high-level-overview">High-level overview<a class="headerlink" href="#high-level-overview" title="Permanent link">&para;</a></h3>
+<pre class="mermaid"><code>flowchart TD
+    A[Java Automation Test] --&gt; B[Appium Java Client]
+    B &lt;--&gt;|W3C WebDriver over HTTP| C[Appium 2 Server]
+    C --&gt; D[UiAutomator2 Driver]
+    C --&gt; E[XCUITest Driver]
+    D --&gt; F[Android Device / Emulator]
+    E --&gt; G[iOS Device / Simulator]</code></pre>
+<h2 id="2-how-appium-works">2. How Appium Works<a class="headerlink" href="#2-how-appium-works" title="Permanent link">&para;</a></h2>
+<p>Appium uses a <strong>request–response</strong> model. A Java method call is translated into a WebDriver command and sent to the Appium server. The server delegates the request to the installed driver selected for that session. The driver executes the action through the platform automation stack and returns a result or error.</p>
+<p>For example:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">io.appium.java_client.AppiumBy</span><span class="p">;</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">org.openqa.selenium.WebElement</span><span class="p">;</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">WebElement</span><span class="w"> </span><span class="n">loginButton</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">driver</span><span class="p">.</span><span class="na">findElement</span><span class="p">(</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="n">AppiumBy</span><span class="p">.</span><span class="na">accessibilityId</span><span class="p">(</span><span class="s">"loginButton"</span><span class="p">)</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="p">);</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">loginButton</span><span class="p">.</span><span class="na">click</span><span class="p">();</span>
+</code></pre></div>
+<p>Here <code>driver</code> is an already initialized <code>AndroidDriver</code> or <code>IOSDriver</code>. Two separate commands occur: find the element, then click it.</p>
+<ol>
+<li>The Java Client sends an element lookup request.</li>
+<li>Appium routes the lookup to the platform driver.</li>
+<li>The device-side automation service finds the element and returns an element reference.</li>
+<li>The client sends a click request using that reference.</li>
+<li>The platform automation service performs the click and returns the outcome.</li>
+</ol>
+<p>A failed command returns an error that the Java Client typically exposes as an exception. A successful server connection does not, by itself, mean a device or application is ready.</p>
+<h2 id="3-appium-2-architecture-internals">3. Appium 2 Architecture &amp; Internals<a class="headerlink" href="#3-appium-2-architecture-internals" title="Permanent link">&para;</a></h2>
+<p>The Appium server is the common entry point. Android and iOS have different automation backends.</p>
+<pre class="mermaid"><code>flowchart TD
+    T[Java + TestNG / Cucumber] --&gt; JC[Appium Java Client]
+    JC &lt;--&gt;|HTTP / W3C WebDriver| AS[Appium 2 Server]
+    AS --&gt; AD[UiAutomator2 Driver]
+    AS --&gt; ID[XCUITest Driver]
+    AD --&gt; ADB[ADB setup and port forwarding]
+    ADB --&gt; UAS[UiAutomator2 Server on Android]
+    UAS --&gt; APP1[Android Application]
+    ID --&gt; WDA[WebDriverAgent]
+    WDA --&gt; XCT[XCTest]
+    XCT --&gt; APP2[iOS Application]</code></pre>
+<blockquote>
+<p><strong>Diagram note:</strong> This is a conceptual flow. ADB assists Android setup, transport, and port forwarding; it is not the engine that performs every UI interaction. iOS communication and WDA startup also involve Xcode and Apple device tooling.</p>
+</blockquote>
+<h3 id="android-execution-path">Android execution path<a class="headerlink" href="#android-execution-path" title="Permanent link">&para;</a></h3>
+<p>The <strong>UiAutomator2 driver</strong> runs in the Appium environment. During session startup it uses Android tooling such as <strong>ADB</strong> to prepare the device and establish communication with a <strong>UiAutomator2 server</strong> running on the device. Android's UI automation APIs then locate elements and perform interactions.</p>
+<h3 id="ios-execution-path">iOS execution path<a class="headerlink" href="#ios-execution-path" title="Permanent link">&para;</a></h3>
+<p>The <strong>XCUITest driver</strong> communicates with <strong>WebDriverAgent (WDA)</strong>, which exposes a WebDriver-compatible interface to Apple's <strong>XCTest</strong> UI testing framework. XCTest performs the requested interactions on an iOS simulator or real device. Local XCUITest automation requires macOS and Xcode.</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Appium Java Client</td>
+<td>Creates sessions and sends commands from Java</td>
+</tr>
+<tr>
+<td>Appium Server</td>
+<td>Accepts requests, manages sessions, selects drivers</td>
+</tr>
+<tr>
+<td>UiAutomator2 Driver</td>
+<td>Android automation integration</td>
+</tr>
+<tr>
+<td>ADB</td>
+<td>Android device discovery, installation, logs, forwarding</td>
+</tr>
+<tr>
+<td>UiAutomator2 Server</td>
+<td>Device-side Android automation service</td>
+</tr>
+<tr>
+<td>XCUITest Driver</td>
+<td>iOS automation integration</td>
+</tr>
+<tr>
+<td>WebDriverAgent</td>
+<td>WebDriver-compatible bridge for iOS</td>
+</tr>
+<tr>
+<td>XCTest</td>
+<td>Apple's UI testing framework</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-appium-1-vs-appium-2">4. Appium 1 vs Appium 2<a class="headerlink" href="#4-appium-1-vs-appium-2" title="Permanent link">&para;</a></h2>
+<p>The major architectural change is that <strong>Appium 2 installs platform drivers separately from the core server</strong>. Drivers and plugins can be maintained independently, subject to compatibility constraints.</p>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Appium 1.x</th>
+<th>Appium 2.x</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Distribution</td>
+<td>Platform drivers generally bundled</td>
+<td>Drivers installed separately</td>
+</tr>
+<tr>
+<td>Driver updates</td>
+<td>Often coupled to server distribution</td>
+<td>Independent extension lifecycle</td>
+</tr>
+<tr>
+<td>Plugins</td>
+<td>No comparable standardized extension system</td>
+<td>Dedicated plugin ecosystem</td>
+</tr>
+<tr>
+<td>Protocol</td>
+<td>Legacy JSON Wire/MJSONWP and W3C support</td>
+<td>W3C WebDriver</td>
+</tr>
+<tr>
+<td>Default base path</td>
+<td><code>/wd/hub</code></td>
+<td><code>/</code></td>
+</tr>
+<tr>
+<td>Extensibility</td>
+<td>More tightly coupled</td>
+<td>Modular drivers and plugins</td>
+</tr>
+</tbody>
+</table>
+<h3 id="important-migration-changes">Important migration changes<a class="headerlink" href="#important-migration-changes" title="Permanent link">&para;</a></h3>
+<p><strong>Install the driver explicitly:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>npm<span class="w"> </span>install<span class="w"> </span>-g<span class="w"> </span>appium@2
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>appium<span class="w"> </span>driver<span class="w"> </span>install<span class="w"> </span>uiautomator2
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>appium<span class="w"> </span>driver<span class="w"> </span>list<span class="w"> </span>--installed
+</code></pre></div>
+<p><strong>Use the Appium 2 default URL:</strong> <code>http://127.0.0.1:4723/</code>. If an older client requires <code>/wd/hub</code>, start the server with:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>appium<span class="w"> </span>--base-path<span class="w"> </span>/wd/hub
+</code></pre></div>
+<p><strong>Use W3C capabilities:</strong> Appium-specific capabilities appear with a vendor prefix such as <code>appium:udid</code> on the wire. Platform-specific Java options classes handle the prefix for you.</p>
+<p><strong>Migration caution:</strong> Existing tests may require changes to the server URL, Java Client APIs, capabilities, driver installation, or extension versions. Appium 2 is not automatically faster than Appium 1; execution speed depends heavily on the device, app, driver, and test implementation.</p>
+<h2 id="5-appium-ecosystem-dependencies">5. Appium Ecosystem &amp; Dependencies<a class="headerlink" href="#5-appium-ecosystem-dependencies" title="Permanent link">&para;</a></h2>
+<p>Appium's server is built on <strong>Node.js</strong> and installed using <strong>npm</strong>. Java test code runs in a separate Java process and communicates with that server over HTTP.</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Why it is needed</th>
+<th>Platform</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Node.js + npm</td>
+<td>Run and install Appium server</td>
+<td>Android and iOS</td>
+</tr>
+<tr>
+<td>Java JDK</td>
+<td>Compile and execute Java tests</td>
+<td>Java projects</td>
+</tr>
+<tr>
+<td>Maven or Gradle</td>
+<td>Manage Java dependencies and build</td>
+<td>Java projects</td>
+</tr>
+<tr>
+<td>Appium Java Client</td>
+<td>Java WebDriver/Appium APIs</td>
+<td>Java projects</td>
+</tr>
+<tr>
+<td>UiAutomator2 Driver</td>
+<td>Android automation</td>
+<td>Android</td>
+</tr>
+<tr>
+<td>Android SDK / Platform-Tools</td>
+<td>Device tools, ADB, optional emulator</td>
+<td>Android</td>
+</tr>
+<tr>
+<td>XCUITest Driver</td>
+<td>iOS automation</td>
+<td>iOS</td>
+</tr>
+<tr>
+<td>Xcode</td>
+<td>XCTest, simulators, build/signing tooling</td>
+<td>Local iOS</td>
+</tr>
+<tr>
+<td>WebDriverAgent</td>
+<td>Bridge to XCTest</td>
+<td>iOS</td>
+</tr>
+</tbody>
+</table>
+<h3 id="java-dependency">Java dependency<a class="headerlink" href="#java-dependency" title="Permanent link">&para;</a></h3>
+<p>Declare a compatible Appium Java Client version in <code>pom.xml</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nt">&lt;properties&gt;</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="cm">&lt;!-- Set this to a tested, compatible release --&gt;</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="nt">&lt;appium.java.client.version&gt;</span>YOUR_COMPATIBLE_VERSION<span class="nt">&lt;/appium.java.client.version&gt;</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="nt">&lt;/properties&gt;</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="nt">&lt;dependencies&gt;</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">    </span><span class="nt">&lt;dependency&gt;</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="w">        </span><span class="nt">&lt;groupId&gt;</span>io.appium<span class="nt">&lt;/groupId&gt;</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="w">        </span><span class="nt">&lt;artifactId&gt;</span>java-client<span class="nt">&lt;/artifactId&gt;</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="w">        </span><span class="nt">&lt;version&gt;</span>${appium.java.client.version}<span class="nt">&lt;/version&gt;</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="w">    </span><span class="nt">&lt;/dependency&gt;</span>
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="nt">&lt;/dependencies&gt;</span>
+</code></pre></div>
+<p>The Appium server package and Java Client dependency are <strong>separate installations</strong>. Maven is convenient, not mandatory; Gradle is another valid option. Android Studio is also optional if the required Android SDK tools are installed independently.</p>
+<h2 id="6-installation-environment-setup">6. Installation &amp; Environment Setup<a class="headerlink" href="#6-installation-environment-setup" title="Permanent link">&para;</a></h2>
+<h3 id="61-install-common-prerequisites">6.1 Install common prerequisites<a class="headerlink" href="#61-install-common-prerequisites" title="Permanent link">&para;</a></h3>
+<p>Install a Node.js version supported by your selected Appium 2 release, plus a suitable Java JDK and Java build tool. Check:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>node<span class="w"> </span>--version
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>npm<span class="w"> </span>--version
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>java<span class="w"> </span>-version
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>mvn<span class="w"> </span>-version
+</code></pre></div>
+<p>Install Appium 2 and verify it:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>npm<span class="w"> </span>install<span class="w"> </span>-g<span class="w"> </span>appium@2
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>appium<span class="w"> </span>--version
+</code></pre></div>
+<h3 id="62-configure-android">6.2 Configure Android<a class="headerlink" href="#62-configure-android" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Install Android SDK Platform-Tools and an appropriate SDK platform. Install emulator tooling if needed.</li>
+<li>Configure <code>ANDROID_HOME</code> to the Android SDK directory and add its <code>platform-tools</code> directory to <code>PATH</code>.</li>
+<li>On a real device, enable Developer Options and USB Debugging; approve the computer's authorization prompt.</li>
+<li>Install a <strong>UiAutomator2 driver version compatible with Appium 2</strong>.</li>
+<li>Verify device detection.</li>
+</ol>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>appium<span class="w"> </span>driver<span class="w"> </span>install<span class="w"> </span>uiautomator2
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>appium<span class="w"> </span>driver<span class="w"> </span>list<span class="w"> </span>--installed
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>adb<span class="w"> </span>devices<span class="w"> </span>-l
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>adb<span class="w"> </span>shell<span class="w"> </span>getprop<span class="w"> </span>ro.build.version.release
+</code></pre></div>
+<p>Typical Android SDK locations are <code>%LOCALAPPDATA%\Android\Sdk</code> on Windows and <code>$HOME/Library/Android/sdk</code> on macOS, but the actual location depends on installation choices.</p>
+<p>Expected <code>adb devices -l</code> states include <code>device</code> (connected), <code>unauthorized</code> (approval needed), and <code>offline</code> (connection problem).</p>
+<h3 id="63-configure-ios-macos">6.3 Configure iOS (macOS)<a class="headerlink" href="#63-configure-ios-macos" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Install Xcode and complete its first-launch setup.</li>
+<li>Install an iOS Simulator runtime or connect a supported real device.</li>
+<li>Install an <strong>XCUITest driver version compatible with Appium 2</strong>; do not assume the latest driver release supports an older Appium major version.</li>
+<li>For real devices, configure trust, Developer Mode where required, and WebDriverAgent signing/provisioning.</li>
+<li>Verify Xcode and device availability.</li>
+</ol>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>xcodebuild<span class="w"> </span>-version
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>xcode-select<span class="w"> </span>-p
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>xcrun<span class="w"> </span>simctl<span class="w"> </span>list<span class="w"> </span>devices<span class="w"> </span>available
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>appium<span class="w"> </span>driver<span class="w"> </span>install<span class="w"> </span>xcuitest
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>appium<span class="w"> </span>driver<span class="w"> </span>list<span class="w"> </span>--installed
+</code></pre></div>
+<h3 id="64-verify-the-server">6.4 Verify the server<a class="headerlink" href="#64-verify-the-server" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>appium<span class="w"> </span>--address<span class="w"> </span><span class="m">127</span>.0.0.1<span class="w"> </span>--port<span class="w"> </span><span class="m">4723</span>
+</code></pre></div>
+<p>In another terminal:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>curl<span class="w"> </span>http://127.0.0.1:4723/status
+</code></pre></div>
+<p>A successful status response confirms the server is reachable, <strong>not</strong> that the selected device and application can start a session. Appium Inspector can optionally help inspect UI hierarchies and test locators; it is not required for automation execution.</p>
+<h2 id="7-managing-drivers-plugins">7. Managing Drivers &amp; Plugins<a class="headerlink" href="#7-managing-drivers-plugins" title="Permanent link">&para;</a></h2>
+<p><strong>Drivers</strong> implement automation for a platform. <strong>Plugins</strong> add optional Appium behavior. Drivers are necessary for mobile sessions; plugins generally are not.</p>
+<h3 id="driver-cli">Driver CLI<a class="headerlink" href="#driver-cli" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>appium<span class="w"> </span>driver<span class="w"> </span>list
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>appium<span class="w"> </span>driver<span class="w"> </span>list<span class="w"> </span>--installed
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>appium<span class="w"> </span>driver<span class="w"> </span>install<span class="w"> </span>uiautomator2
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>appium<span class="w"> </span>driver<span class="w"> </span>update<span class="w"> </span>uiautomator2
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>appium<span class="w"> </span>driver<span class="w"> </span>uninstall<span class="w"> </span>uiautomator2
+</code></pre></div>
+<p>To install a selected version from npm:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>appium<span class="w"> </span>driver<span class="w"> </span>install<span class="w"> </span>--source<span class="o">=</span>npm<span class="w"> </span>appium-uiautomator2-driver@VERSION
+</code></pre></div>
+<p>Replace <code>VERSION</code> with a release verified to support your Appium server.</p>
+<h3 id="plugin-cli">Plugin CLI<a class="headerlink" href="#plugin-cli" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>appium<span class="w"> </span>plugin<span class="w"> </span>list
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>appium<span class="w"> </span>plugin<span class="w"> </span>list<span class="w"> </span>--installed
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>appium<span class="w"> </span>plugin<span class="w"> </span>install<span class="w"> </span>images
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>appium<span class="w"> </span>plugin<span class="w"> </span>update<span class="w"> </span>images
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>appium<span class="w"> </span>plugin<span class="w"> </span>uninstall<span class="w"> </span>images
+</code></pre></div>
+<p>Enable an installed plugin when starting the server, if that plugin requires activation:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>appium<span class="w"> </span>--use-plugins<span class="o">=</span>images
+</code></pre></div>
+<h3 id="appium_home">APPIUM_HOME<a class="headerlink" href="#appium_home" title="Permanent link">&para;</a></h3>
+<p>Appium normally stores extensions under <code>~/.appium</code>. You can isolate extension installations by setting <code>APPIUM_HOME</code> before running Appium commands.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="c1"># macOS / Linux</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="nb">export</span><span class="w"> </span><span class="nv">APPIUM_HOME</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/appium-project"</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="c"># Windows PowerShell, current shell</span>
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="nv">$env:APPIUM_HOME</span> <span class="p">=</span> <span class="s2">"$HOME\appium-project"</span>
+</code></pre></div>
+<p>Use consistent extension versions across developer machines and CI. A working Appium server does not guarantee that an installed driver is compatible with its platform SDK or device OS.</p>
+<h2 id="8-starting-managing-the-appium-server">8. Starting &amp; Managing the Appium Server<a class="headerlink" href="#8-starting-managing-the-appium-server" title="Permanent link">&para;</a></h2>
+<h3 id="81-command-line-startup">8.1 Command-line startup<a class="headerlink" href="#81-command-line-startup" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="c1"># Default local server</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>appium
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="c1"># Bind locally on a custom port</span>
+<a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>appium<span class="w"> </span>--address<span class="w"> </span><span class="m">127</span>.0.0.1<span class="w"> </span>--port<span class="w"> </span><span class="m">4725</span>
+<a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>
+<a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a><span class="c1"># Use a legacy base path</span>
+<a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a>appium<span class="w"> </span>--base-path<span class="w"> </span>/wd/hub
+<a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a>
+<a id="__codelineno-16-10" name="__codelineno-16-10" href="#__codelineno-16-10"></a><span class="c1"># Save detailed logs</span>
+<a id="__codelineno-16-11" name="__codelineno-16-11" href="#__codelineno-16-11"></a>appium<span class="w"> </span>--log-level<span class="w"> </span>debug<span class="w"> </span>--log<span class="w"> </span>appium-server.log
+</code></pre></div>
+<p>Use <code>127.0.0.1</code> when the server should be accessible only from the local machine. Avoid exposing an unsecured Appium server to untrusted networks.</p>
+<h3 id="82-programmatic-startup-from-java">8.2 Programmatic startup from Java<a class="headerlink" href="#82-programmatic-startup-from-java" title="Permanent link">&para;</a></h3>
+<p>The following standalone example uses <code>AppiumDriverLocalService</code> and <code>AppiumServiceBuilder</code>. It assumes Appium and Node.js executables can be discovered by the Java Client; some environments require explicit executable paths.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">io.appium.java_client.service.local.AppiumDriverLocalService</span><span class="p">;</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">io.appium.java_client.service.local.AppiumServiceBuilder</span><span class="p">;</span>
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>
+<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">AppiumServerManager</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="n">AppiumDriverLocalService</span><span class="w"> </span><span class="n">service</span><span class="p">;</span>
+<a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>
+<a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">startServer</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a><span class="w">        </span><span class="n">service</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">AppiumServiceBuilder</span><span class="p">()</span>
+<a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a><span class="w">                </span><span class="p">.</span><span class="na">withIPAddress</span><span class="p">(</span><span class="s">"127.0.0.1"</span><span class="p">)</span>
+<a id="__codelineno-17-10" name="__codelineno-17-10" href="#__codelineno-17-10"></a><span class="w">                </span><span class="p">.</span><span class="na">usingPort</span><span class="p">(</span><span class="mi">4723</span><span class="p">)</span>
+<a id="__codelineno-17-11" name="__codelineno-17-11" href="#__codelineno-17-11"></a><span class="w">                </span><span class="p">.</span><span class="na">build</span><span class="p">();</span>
+<a id="__codelineno-17-12" name="__codelineno-17-12" href="#__codelineno-17-12"></a><span class="w">        </span><span class="n">service</span><span class="p">.</span><span class="na">start</span><span class="p">();</span>
+<a id="__codelineno-17-13" name="__codelineno-17-13" href="#__codelineno-17-13"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">service</span><span class="p">.</span><span class="na">isRunning</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-17-14" name="__codelineno-17-14" href="#__codelineno-17-14"></a><span class="w">            </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">IllegalStateException</span><span class="p">(</span><span class="s">"Appium server failed to start"</span><span class="p">);</span>
+<a id="__codelineno-17-15" name="__codelineno-17-15" href="#__codelineno-17-15"></a><span class="w">        </span><span class="p">}</span>
+<a id="__codelineno-17-16" name="__codelineno-17-16" href="#__codelineno-17-16"></a><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Appium URL: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">service</span><span class="p">.</span><span class="na">getUrl</span><span class="p">());</span>
+<a id="__codelineno-17-17" name="__codelineno-17-17" href="#__codelineno-17-17"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-17-18" name="__codelineno-17-18" href="#__codelineno-17-18"></a>
+<a id="__codelineno-17-19" name="__codelineno-17-19" href="#__codelineno-17-19"></a><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">stopServer</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-17-20" name="__codelineno-17-20" href="#__codelineno-17-20"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">service</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">service</span><span class="p">.</span><span class="na">isRunning</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-17-21" name="__codelineno-17-21" href="#__codelineno-17-21"></a><span class="w">            </span><span class="n">service</span><span class="p">.</span><span class="na">stop</span><span class="p">();</span>
+<a id="__codelineno-17-22" name="__codelineno-17-22" href="#__codelineno-17-22"></a><span class="w">        </span><span class="p">}</span>
+<a id="__codelineno-17-23" name="__codelineno-17-23" href="#__codelineno-17-23"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-17-24" name="__codelineno-17-24" href="#__codelineno-17-24"></a>
+<a id="__codelineno-17-25" name="__codelineno-17-25" href="#__codelineno-17-25"></a><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-17-26" name="__codelineno-17-26" href="#__codelineno-17-26"></a><span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-17-27" name="__codelineno-17-27" href="#__codelineno-17-27"></a><span class="w">            </span><span class="n">startServer</span><span class="p">();</span>
+<a id="__codelineno-17-28" name="__codelineno-17-28" href="#__codelineno-17-28"></a><span class="w">            </span><span class="c1">// Create a driver session and run tests here.</span>
+<a id="__codelineno-17-29" name="__codelineno-17-29" href="#__codelineno-17-29"></a><span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">finally</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-17-30" name="__codelineno-17-30" href="#__codelineno-17-30"></a><span class="w">            </span><span class="n">stopServer</span><span class="p">();</span>
+<a id="__codelineno-17-31" name="__codelineno-17-31" href="#__codelineno-17-31"></a><span class="w">        </span><span class="p">}</span>
+<a id="__codelineno-17-32" name="__codelineno-17-32" href="#__codelineno-17-32"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-17-33" name="__codelineno-17-33" href="#__codelineno-17-33"></a><span class="p">}</span>
+</code></pre></div>
+<h3 id="server-vs-session-lifecycle">Server vs session lifecycle<a class="headerlink" href="#server-vs-session-lifecycle" title="Permanent link">&para;</a></h3>
+<pre class="mermaid"><code>flowchart TD
+    A[Start Appium Server] --&gt; B[Create Driver Session]
+    B --&gt; C[Execute Test Commands]
+    C --&gt; D[driver.quit: End Session]
+    D --&gt; E{More tests?}
+    E --&gt;|Yes| B
+    E --&gt;|No| F[Stop Managed Server]</code></pre>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>driver.quit()</code></td>
+<td>Terminates a WebDriver session</td>
+</tr>
+<tr>
+<td><code>service.stop()</code></td>
+<td>Stops the locally managed Appium server process</td>
+</tr>
+<tr>
+<td><code>service.isRunning()</code></td>
+<td>Checks the managed server process</td>
+</tr>
+<tr>
+<td><code>service.getUrl()</code></td>
+<td>Returns its server URL</td>
+</tr>
+</tbody>
+</table>
+<p>Do not restart Appium for every test unless your environment requires it. A suite-level or externally managed server is generally more efficient. Multiple servers can listen on different ports, but <strong>unique server ports alone do not solve parallel device conflicts</strong>: device IDs and driver-specific ports must also be isolated.</p>
+<h2 id="9-w3c-webdriver-protocol">9. W3C WebDriver Protocol<a class="headerlink" href="#9-w3c-webdriver-protocol" title="Permanent link">&para;</a></h2>
+<p>Appium 2 uses W3C WebDriver to exchange HTTP requests and JSON responses. The Java Client builds these requests automatically.</p>
+<h3 id="91-session-creation-request">9.1 Session creation request<a class="headerlink" href="#91-session-creation-request" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="nf">POST</span> <span class="nn">/session</span> <span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span>
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="na">Content-Type</span><span class="o">:</span> <span class="l">application/json</span>
+</code></pre></div>
+<p>A simplified Android request body:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="p">{</span>
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="w">  </span><span class="nt">"capabilities"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="w">    </span><span class="nt">"alwaysMatch"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a><span class="w">      </span><span class="nt">"platformName"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Android"</span><span class="p">,</span>
+<a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a><span class="w">      </span><span class="nt">"appium:automationName"</span><span class="p">:</span><span class="w"> </span><span class="s2">"UiAutomator2"</span><span class="p">,</span>
+<a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a><span class="w">      </span><span class="nt">"appium:deviceName"</span><span class="p">:</span><span class="w"> </span><span class="s2">"AndroidDevice"</span><span class="p">,</span>
+<a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a><span class="w">      </span><span class="nt">"appium:udid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"emulator-5554"</span><span class="p">,</span>
+<a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a><span class="w">      </span><span class="nt">"appium:appPackage"</span><span class="p">:</span><span class="w"> </span><span class="s2">"com.example.app"</span><span class="p">,</span>
+<a id="__codelineno-19-9" name="__codelineno-19-9" href="#__codelineno-19-9"></a><span class="w">      </span><span class="nt">"appium:appActivity"</span><span class="p">:</span><span class="w"> </span><span class="s2">".MainActivity"</span>
+<a id="__codelineno-19-10" name="__codelineno-19-10" href="#__codelineno-19-10"></a><span class="w">    </span><span class="p">},</span>
+<a id="__codelineno-19-11" name="__codelineno-19-11" href="#__codelineno-19-11"></a><span class="w">    </span><span class="nt">"firstMatch"</span><span class="p">:</span><span class="w"> </span><span class="p">[{}]</span>
+<a id="__codelineno-19-12" name="__codelineno-19-12" href="#__codelineno-19-12"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-19-13" name="__codelineno-19-13" href="#__codelineno-19-13"></a><span class="p">}</span>
+</code></pre></div>
+<p><code>alwaysMatch</code> contains capabilities that must be satisfied; <code>firstMatch</code> expresses alternatives. Standard capabilities such as <code>platformName</code> are unprefixed. Appium-specific extension capabilities use the <code>appium:</code> prefix on the wire.</p>
+<h3 id="92-element-lookup-and-click">9.2 Element lookup and click<a class="headerlink" href="#92-element-lookup-and-click" title="Permanent link">&para;</a></h3>
+<p>The Java call:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="n">WebElement</span><span class="w"> </span><span class="n">button</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">driver</span><span class="p">.</span><span class="na">findElement</span><span class="p">(</span>
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="w">    </span><span class="n">AppiumBy</span><span class="p">.</span><span class="na">accessibilityId</span><span class="p">(</span><span class="s">"loginButton"</span><span class="p">)</span>
+<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="p">);</span>
+<a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a><span class="n">button</span><span class="p">.</span><span class="na">click</span><span class="p">();</span>
+</code></pre></div>
+<p>Produces requests conceptually equivalent to:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="err">POST /session/{sessionId}/element</span>
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="err">Content-Type: application/json</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="p">{</span>
+<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="w">  </span><span class="nt">"using"</span><span class="p">:</span><span class="w"> </span><span class="s2">"accessibility id"</span><span class="p">,</span>
+<a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="w">  </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"loginButton"</span>
+<a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a><span class="p">}</span>
+</code></pre></div>
+<p>A successful element lookup returns a W3C element reference, such as:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="p">{</span>
+<a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="w">  </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="w">    </span><span class="nt">"element-6066-11e4-a52e-4f735466cecf"</span><span class="p">:</span><span class="w"> </span><span class="s2">"element-123"</span>
+<a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a><span class="p">}</span>
+</code></pre></div>
+<p>Then the client sends <code>POST /session/{sessionId}/element/element-123/click</code>.</p>
+<p><strong>Mobile-specific extensions:</strong> Commands such as <code>mobile: swipeGesture</code> are not standard W3C WebDriver commands; they are Appium/platform-driver extensions. For example, Android's UiAutomator2 driver supports:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.Map</span><span class="p">;</span>
+<a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">org.openqa.selenium.JavascriptExecutor</span><span class="p">;</span>
+<a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a>
+<a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a><span class="p">((</span><span class="n">JavascriptExecutor</span><span class="p">)</span><span class="w"> </span><span class="n">driver</span><span class="p">).</span><span class="na">executeScript</span><span class="p">(</span>
+<a id="__codelineno-24-5" name="__codelineno-24-5" href="#__codelineno-24-5"></a><span class="w">    </span><span class="s">"mobile: swipeGesture"</span><span class="p">,</span>
+<a id="__codelineno-24-6" name="__codelineno-24-6" href="#__codelineno-24-6"></a><span class="w">    </span><span class="n">Map</span><span class="p">.</span><span class="na">of</span><span class="p">(</span>
+<a id="__codelineno-24-7" name="__codelineno-24-7" href="#__codelineno-24-7"></a><span class="w">        </span><span class="s">"left"</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span>
+<a id="__codelineno-24-8" name="__codelineno-24-8" href="#__codelineno-24-8"></a><span class="w">        </span><span class="s">"top"</span><span class="p">,</span><span class="w"> </span><span class="mi">200</span><span class="p">,</span>
+<a id="__codelineno-24-9" name="__codelineno-24-9" href="#__codelineno-24-9"></a><span class="w">        </span><span class="s">"width"</span><span class="p">,</span><span class="w"> </span><span class="mi">300</span><span class="p">,</span>
+<a id="__codelineno-24-10" name="__codelineno-24-10" href="#__codelineno-24-10"></a><span class="w">        </span><span class="s">"height"</span><span class="p">,</span><span class="w"> </span><span class="mi">600</span><span class="p">,</span>
+<a id="__codelineno-24-11" name="__codelineno-24-11" href="#__codelineno-24-11"></a><span class="w">        </span><span class="s">"direction"</span><span class="p">,</span><span class="w"> </span><span class="s">"up"</span><span class="p">,</span>
+<a id="__codelineno-24-12" name="__codelineno-24-12" href="#__codelineno-24-12"></a><span class="w">        </span><span class="s">"percent"</span><span class="p">,</span><span class="w"> </span><span class="mf">0.75</span>
+<a id="__codelineno-24-13" name="__codelineno-24-13" href="#__codelineno-24-13"></a><span class="w">    </span><span class="p">)</span>
+<a id="__codelineno-24-14" name="__codelineno-24-14" href="#__codelineno-24-14"></a><span class="p">);</span>
+</code></pre></div>
+<p>This gesture is Android-driver-specific; iOS uses different mobile extensions. The coordinates must fit the target screen.</p>
+<h3 id="93-legacy-protocol-comparison">9.3 Legacy protocol comparison<a class="headerlink" href="#93-legacy-protocol-comparison" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Detail</th>
+<th>Legacy JSON Wire / MJSONWP</th>
+<th>W3C WebDriver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Session request</td>
+<td><code>desiredCapabilities</code></td>
+<td><code>capabilities</code> with <code>alwaysMatch</code> / <code>firstMatch</code></td>
+</tr>
+<tr>
+<td>Element key</td>
+<td><code>ELEMENT</code></td>
+<td><code>element-6066-11e4-a52e-4f735466cecf</code></td>
+</tr>
+<tr>
+<td>Errors</td>
+<td>Legacy status model</td>
+<td>Standardized WebDriver errors</td>
+</tr>
+<tr>
+<td>Appium 2</td>
+<td>Legacy protocol unsupported</td>
+<td>Required</td>
+</tr>
+</tbody>
+</table>
+<h2 id="10-session-creation-command-execution">10. Session Creation &amp; Command Execution<a class="headerlink" href="#10-session-creation-command-execution" title="Permanent link">&para;</a></h2>
+<p>A session is an active automation context with a <strong>session ID</strong>. The selected platform driver initializes the target device and application before normal test commands can execute.</p>
+<h3 id="101-androiddriver-with-uiautomator2options">10.1 AndroidDriver with UiAutomator2Options<a class="headerlink" href="#101-androiddriver-with-uiautomator2options" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">io.appium.java_client.android.AndroidDriver</span><span class="p">;</span>
+<a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">io.appium.java_client.android.options.UiAutomator2Options</span><span class="p">;</span>
+<a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">java.net.URL</span><span class="p">;</span>
+<a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a>
+<a id="__codelineno-25-5" name="__codelineno-25-5" href="#__codelineno-25-5"></a><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">AndroidSessionExample</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-25-6" name="__codelineno-25-6" href="#__codelineno-25-6"></a><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">Exception</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-25-7" name="__codelineno-25-7" href="#__codelineno-25-7"></a><span class="w">        </span><span class="n">UiAutomator2Options</span><span class="w"> </span><span class="n">options</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">UiAutomator2Options</span><span class="p">();</span>
+<a id="__codelineno-25-8" name="__codelineno-25-8" href="#__codelineno-25-8"></a><span class="w">        </span><span class="n">options</span><span class="p">.</span><span class="na">setDeviceName</span><span class="p">(</span><span class="s">"AndroidDevice"</span><span class="p">);</span>
+<a id="__codelineno-25-9" name="__codelineno-25-9" href="#__codelineno-25-9"></a><span class="w">        </span><span class="n">options</span><span class="p">.</span><span class="na">setUdid</span><span class="p">(</span><span class="s">"emulator-5554"</span><span class="p">);</span>
+<a id="__codelineno-25-10" name="__codelineno-25-10" href="#__codelineno-25-10"></a><span class="w">        </span><span class="n">options</span><span class="p">.</span><span class="na">setAppPackage</span><span class="p">(</span><span class="s">"com.example.app"</span><span class="p">);</span>
+<a id="__codelineno-25-11" name="__codelineno-25-11" href="#__codelineno-25-11"></a><span class="w">        </span><span class="n">options</span><span class="p">.</span><span class="na">setAppActivity</span><span class="p">(</span><span class="s">".MainActivity"</span><span class="p">);</span>
+<a id="__codelineno-25-12" name="__codelineno-25-12" href="#__codelineno-25-12"></a><span class="w">        </span><span class="n">options</span><span class="p">.</span><span class="na">setNoReset</span><span class="p">(</span><span class="kc">true</span><span class="p">);</span>
+<a id="__codelineno-25-13" name="__codelineno-25-13" href="#__codelineno-25-13"></a>
+<a id="__codelineno-25-14" name="__codelineno-25-14" href="#__codelineno-25-14"></a><span class="w">        </span><span class="n">AndroidDriver</span><span class="w"> </span><span class="n">driver</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">AndroidDriver</span><span class="p">(</span>
+<a id="__codelineno-25-15" name="__codelineno-25-15" href="#__codelineno-25-15"></a><span class="w">            </span><span class="k">new</span><span class="w"> </span><span class="n">URL</span><span class="p">(</span><span class="s">"http://127.0.0.1:4723/"</span><span class="p">),</span><span class="w"> </span><span class="n">options</span>
+<a id="__codelineno-25-16" name="__codelineno-25-16" href="#__codelineno-25-16"></a><span class="w">        </span><span class="p">);</span>
+<a id="__codelineno-25-17" name="__codelineno-25-17" href="#__codelineno-25-17"></a><span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-25-18" name="__codelineno-25-18" href="#__codelineno-25-18"></a><span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Session: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">driver</span><span class="p">.</span><span class="na">getSessionId</span><span class="p">());</span>
+<a id="__codelineno-25-19" name="__codelineno-25-19" href="#__codelineno-25-19"></a><span class="w">            </span><span class="c1">// Run Android automation.</span>
+<a id="__codelineno-25-20" name="__codelineno-25-20" href="#__codelineno-25-20"></a><span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">finally</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-25-21" name="__codelineno-25-21" href="#__codelineno-25-21"></a><span class="w">            </span><span class="n">driver</span><span class="p">.</span><span class="na">quit</span><span class="p">();</span>
+<a id="__codelineno-25-22" name="__codelineno-25-22" href="#__codelineno-25-22"></a><span class="w">        </span><span class="p">}</span>
+<a id="__codelineno-25-23" name="__codelineno-25-23" href="#__codelineno-25-23"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-25-24" name="__codelineno-25-24" href="#__codelineno-25-24"></a><span class="p">}</span>
+</code></pre></div>
+<h3 id="102-iosdriver-with-xcuitestoptions">10.2 IOSDriver with XCUITestOptions<a class="headerlink" href="#102-iosdriver-with-xcuitestoptions" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">io.appium.java_client.ios.IOSDriver</span><span class="p">;</span>
+<a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">io.appium.java_client.ios.options.XCUITestOptions</span><span class="p">;</span>
+<a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">java.net.URL</span><span class="p">;</span>
+<a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a>
+<a id="__codelineno-26-5" name="__codelineno-26-5" href="#__codelineno-26-5"></a><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">IOSSessionExample</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-26-6" name="__codelineno-26-6" href="#__codelineno-26-6"></a><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">Exception</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-26-7" name="__codelineno-26-7" href="#__codelineno-26-7"></a><span class="w">        </span><span class="n">XCUITestOptions</span><span class="w"> </span><span class="n">options</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">XCUITestOptions</span><span class="p">();</span>
+<a id="__codelineno-26-8" name="__codelineno-26-8" href="#__codelineno-26-8"></a><span class="w">        </span><span class="n">options</span><span class="p">.</span><span class="na">setDeviceName</span><span class="p">(</span><span class="s">"iPhone Simulator"</span><span class="p">);</span>
+<a id="__codelineno-26-9" name="__codelineno-26-9" href="#__codelineno-26-9"></a><span class="w">        </span><span class="n">options</span><span class="p">.</span><span class="na">setPlatformVersion</span><span class="p">(</span><span class="s">"17.5"</span><span class="p">);</span>
+<a id="__codelineno-26-10" name="__codelineno-26-10" href="#__codelineno-26-10"></a><span class="w">        </span><span class="n">options</span><span class="p">.</span><span class="na">setBundleId</span><span class="p">(</span><span class="s">"com.example.app"</span><span class="p">);</span>
+<a id="__codelineno-26-11" name="__codelineno-26-11" href="#__codelineno-26-11"></a><span class="w">        </span><span class="n">options</span><span class="p">.</span><span class="na">setNoReset</span><span class="p">(</span><span class="kc">true</span><span class="p">);</span>
+<a id="__codelineno-26-12" name="__codelineno-26-12" href="#__codelineno-26-12"></a>
+<a id="__codelineno-26-13" name="__codelineno-26-13" href="#__codelineno-26-13"></a><span class="w">        </span><span class="n">IOSDriver</span><span class="w"> </span><span class="n">driver</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">IOSDriver</span><span class="p">(</span>
+<a id="__codelineno-26-14" name="__codelineno-26-14" href="#__codelineno-26-14"></a><span class="w">            </span><span class="k">new</span><span class="w"> </span><span class="n">URL</span><span class="p">(</span><span class="s">"http://127.0.0.1:4723/"</span><span class="p">),</span><span class="w"> </span><span class="n">options</span>
+<a id="__codelineno-26-15" name="__codelineno-26-15" href="#__codelineno-26-15"></a><span class="w">        </span><span class="p">);</span>
+<a id="__codelineno-26-16" name="__codelineno-26-16" href="#__codelineno-26-16"></a><span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-26-17" name="__codelineno-26-17" href="#__codelineno-26-17"></a><span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Session: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">driver</span><span class="p">.</span><span class="na">getSessionId</span><span class="p">());</span>
+<a id="__codelineno-26-18" name="__codelineno-26-18" href="#__codelineno-26-18"></a><span class="w">            </span><span class="c1">// Run iOS automation.</span>
+<a id="__codelineno-26-19" name="__codelineno-26-19" href="#__codelineno-26-19"></a><span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">finally</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-26-20" name="__codelineno-26-20" href="#__codelineno-26-20"></a><span class="w">            </span><span class="n">driver</span><span class="p">.</span><span class="na">quit</span><span class="p">();</span>
+<a id="__codelineno-26-21" name="__codelineno-26-21" href="#__codelineno-26-21"></a><span class="w">        </span><span class="p">}</span>
+<a id="__codelineno-26-22" name="__codelineno-26-22" href="#__codelineno-26-22"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-26-23" name="__codelineno-26-23" href="#__codelineno-26-23"></a><span class="p">}</span>
+</code></pre></div>
+<p>Both examples assume a running Appium server, compatible installed driver, available device, and an <strong>already installed</strong> application with matching identifiers. For a new application installation, use <code>options.setApp("/absolute/path/to/app.apk")</code> on Android or a suitable <code>.app</code>/<code>.ipa</code> path on iOS.</p>
+<h3 id="103-common-capability-choices">10.3 Common capability choices<a class="headerlink" href="#103-common-capability-choices" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Purpose</th>
+<th>Android</th>
+<th>iOS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Driver</td>
+<td>UiAutomator2</td>
+<td>XCUITest</td>
+</tr>
+<tr>
+<td>Device selection</td>
+<td><code>udid</code> (ADB serial)</td>
+<td><code>udid</code> (device/simulator ID)</td>
+</tr>
+<tr>
+<td>Installed app</td>
+<td><code>appPackage</code> + <code>appActivity</code></td>
+<td><code>bundleId</code></td>
+</tr>
+<tr>
+<td>App file</td>
+<td>APK path</td>
+<td><code>.app</code> / <code>.ipa</code> path</td>
+</tr>
+<tr>
+<td>Preserve app state</td>
+<td><code>noReset</code></td>
+<td><code>noReset</code></td>
+</tr>
+<tr>
+<td>Request fuller reset</td>
+<td><code>fullReset</code> (driver-dependent)</td>
+<td><code>fullReset</code> (driver-dependent)</td>
+</tr>
+<tr>
+<td>Command inactivity timeout</td>
+<td><code>newCommandTimeout</code></td>
+<td><code>newCommandTimeout</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>deviceName</code> is descriptive and is <strong>not</strong> a reliable unique selector for Android devices. Prefer <code>udid</code> when more than one device is available. Reset capabilities have driver-specific behavior; test their effect before relying on them for data isolation.</p>
+<h3 id="104-testng-lifecycle-example">10.4 TestNG lifecycle example<a class="headerlink" href="#104-testng-lifecycle-example" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">io.appium.java_client.android.AndroidDriver</span><span class="p">;</span>
+<a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">io.appium.java_client.android.options.UiAutomator2Options</span><span class="p">;</span>
+<a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">java.net.URL</span><span class="p">;</span>
+<a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a><span class="kn">import</span><span class="w"> </span><span class="nn">org.testng.annotations.AfterClass</span><span class="p">;</span>
+<a id="__codelineno-27-5" name="__codelineno-27-5" href="#__codelineno-27-5"></a><span class="kn">import</span><span class="w"> </span><span class="nn">org.testng.annotations.BeforeClass</span><span class="p">;</span>
+<a id="__codelineno-27-6" name="__codelineno-27-6" href="#__codelineno-27-6"></a>
+<a id="__codelineno-27-7" name="__codelineno-27-7" href="#__codelineno-27-7"></a><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">BaseTest</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-27-8" name="__codelineno-27-8" href="#__codelineno-27-8"></a><span class="w">    </span><span class="kd">protected</span><span class="w"> </span><span class="n">AndroidDriver</span><span class="w"> </span><span class="n">driver</span><span class="p">;</span>
+<a id="__codelineno-27-9" name="__codelineno-27-9" href="#__codelineno-27-9"></a>
+<a id="__codelineno-27-10" name="__codelineno-27-10" href="#__codelineno-27-10"></a><span class="w">    </span><span class="nd">@BeforeClass</span>
+<a id="__codelineno-27-11" name="__codelineno-27-11" href="#__codelineno-27-11"></a><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">setUp</span><span class="p">()</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">Exception</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-27-12" name="__codelineno-27-12" href="#__codelineno-27-12"></a><span class="w">        </span><span class="n">UiAutomator2Options</span><span class="w"> </span><span class="n">options</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">UiAutomator2Options</span><span class="p">();</span>
+<a id="__codelineno-27-13" name="__codelineno-27-13" href="#__codelineno-27-13"></a><span class="w">        </span><span class="n">options</span><span class="p">.</span><span class="na">setUdid</span><span class="p">(</span><span class="s">"emulator-5554"</span><span class="p">);</span>
+<a id="__codelineno-27-14" name="__codelineno-27-14" href="#__codelineno-27-14"></a><span class="w">        </span><span class="n">options</span><span class="p">.</span><span class="na">setAppPackage</span><span class="p">(</span><span class="s">"com.example.app"</span><span class="p">);</span>
+<a id="__codelineno-27-15" name="__codelineno-27-15" href="#__codelineno-27-15"></a><span class="w">        </span><span class="n">options</span><span class="p">.</span><span class="na">setAppActivity</span><span class="p">(</span><span class="s">".MainActivity"</span><span class="p">);</span>
+<a id="__codelineno-27-16" name="__codelineno-27-16" href="#__codelineno-27-16"></a><span class="w">        </span><span class="n">driver</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">AndroidDriver</span><span class="p">(</span>
+<a id="__codelineno-27-17" name="__codelineno-27-17" href="#__codelineno-27-17"></a><span class="w">            </span><span class="k">new</span><span class="w"> </span><span class="n">URL</span><span class="p">(</span><span class="s">"http://127.0.0.1:4723/"</span><span class="p">),</span><span class="w"> </span><span class="n">options</span>
+<a id="__codelineno-27-18" name="__codelineno-27-18" href="#__codelineno-27-18"></a><span class="w">        </span><span class="p">);</span>
+<a id="__codelineno-27-19" name="__codelineno-27-19" href="#__codelineno-27-19"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-27-20" name="__codelineno-27-20" href="#__codelineno-27-20"></a>
+<a id="__codelineno-27-21" name="__codelineno-27-21" href="#__codelineno-27-21"></a><span class="w">    </span><span class="nd">@AfterClass</span><span class="p">(</span><span class="n">alwaysRun</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">)</span>
+<a id="__codelineno-27-22" name="__codelineno-27-22" href="#__codelineno-27-22"></a><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">tearDown</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-27-23" name="__codelineno-27-23" href="#__codelineno-27-23"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">driver</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-27-24" name="__codelineno-27-24" href="#__codelineno-27-24"></a><span class="w">            </span><span class="n">driver</span><span class="p">.</span><span class="na">quit</span><span class="p">();</span>
+<a id="__codelineno-27-25" name="__codelineno-27-25" href="#__codelineno-27-25"></a><span class="w">        </span><span class="p">}</span>
+<a id="__codelineno-27-26" name="__codelineno-27-26" href="#__codelineno-27-26"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-27-27" name="__codelineno-27-27" href="#__codelineno-27-27"></a><span class="p">}</span>
+</code></pre></div>
+<p>This is a <strong>single-device, non-parallel</strong> example. For concurrent tests, isolate drivers per thread or test instance and allocate devices and ports uniquely. A static shared driver is unsafe for parallel execution.</p>
+<h2 id="11-common-problems-troubleshooting">11. Common Problems &amp; Troubleshooting<a class="headerlink" href="#11-common-problems-troubleshooting" title="Permanent link">&para;</a></h2>
+<p>Diagnose failures from the outside in: <strong>server → driver → device → session/application → element/test logic</strong>. Capture the first meaningful error, rather than repeatedly retrying a failing setup.</p>
+<pre class="mermaid"><code>flowchart TD
+    F[Test Failed] --&gt; S{Server reachable?}
+    S --&gt;|No| S1[Check host, port, base path, logs]
+    S --&gt;|Yes| D{Driver installed and compatible?}
+    D --&gt;|No| D1[Inspect driver list and versions]
+    D --&gt;|Yes| V{Device connected and ready?}
+    V --&gt;|No| V1[Check ADB or Xcode tools]
+    V --&gt;|Yes| A{Session / app launched?}
+    A --&gt;|No| A1[Inspect capabilities, app IDs, WDA, logs]
+    A --&gt;|Yes| T[Inspect locator, wait, UI state, assertions]</code></pre>
+<h3 id="111-quick-diagnostic-table">11.1 Quick diagnostic table<a class="headerlink" href="#111-quick-diagnostic-table" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely area</th>
+<th>First checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Connection refused</td>
+<td>Server</td>
+<td>URL, port, <code>/status</code>, running process</td>
+</tr>
+<tr>
+<td>HTTP 404 at <code>/session</code></td>
+<td>Routing</td>
+<td><code>/</code> vs <code>/wd/hub</code> base path</td>
+</tr>
+<tr>
+<td>Session not created</td>
+<td>Driver/device/app</td>
+<td>Full Appium error, capabilities, driver version</td>
+</tr>
+<tr>
+<td>Driver not found</td>
+<td>Extension installation</td>
+<td><code>appium driver list --installed</code></td>
+</tr>
+<tr>
+<td>Android device unauthorized/offline</td>
+<td>ADB</td>
+<td>USB debugging approval, cable, <code>adb devices -l</code></td>
+</tr>
+<tr>
+<td>Android app launch failure</td>
+<td>App configuration</td>
+<td>Package, activity, installation state</td>
+</tr>
+<tr>
+<td>WDA fails to start</td>
+<td>iOS tooling</td>
+<td>Xcode, signing, device trust, WDA logs</td>
+</tr>
+<tr>
+<td>No such element</td>
+<td>Test/UI</td>
+<td>Locator, context, current page source</td>
+</tr>
+<tr>
+<td>Timeout</td>
+<td>Synchronization</td>
+<td>Expected condition, app loading, backend delay</td>
+</tr>
+<tr>
+<td>Parallel device conflicts</td>
+<td>Resource allocation</td>
+<td>UDIDs and driver-specific ports</td>
+</tr>
+</tbody>
+</table>
+<h3 id="112-android-diagnostic-commands">11.2 Android diagnostic commands<a class="headerlink" href="#112-android-diagnostic-commands" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>adb<span class="w"> </span>devices<span class="w"> </span>-l
+<a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a>adb<span class="w"> </span>shell<span class="w"> </span>getprop<span class="w"> </span>ro.build.version.release
+<a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a>adb<span class="w"> </span>shell<span class="w"> </span>pm<span class="w"> </span>list<span class="w"> </span>packages<span class="w"> </span>com.example.app
+<a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a>adb<span class="w"> </span>shell<span class="w"> </span>am<span class="w"> </span>start<span class="w"> </span>-n<span class="w"> </span>com.example.app/.MainActivity
+<a id="__codelineno-28-5" name="__codelineno-28-5" href="#__codelineno-28-5"></a>adb<span class="w"> </span>logcat
+</code></pre></div>
+<p>If ADB is unresponsive, <strong>outside active test runs</strong>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>adb<span class="w"> </span>kill-server
+<a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a>adb<span class="w"> </span>start-server
+<a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a>adb<span class="w"> </span>devices<span class="w"> </span>-l
+</code></pre></div>
+<p>The package and activity above are examples. <code>adb logcat</code> may include sensitive application data; sanitize logs before sharing.</p>
+<h3 id="113-ios-diagnostic-commands">11.3 iOS diagnostic commands<a class="headerlink" href="#113-ios-diagnostic-commands" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a>xcodebuild<span class="w"> </span>-version
+<a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a>xcode-select<span class="w"> </span>-p
+<a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a>xcrun<span class="w"> </span>simctl<span class="w"> </span>list<span class="w"> </span>devices<span class="w"> </span>available
+<a id="__codelineno-30-4" name="__codelineno-30-4" href="#__codelineno-30-4"></a>xcrun<span class="w"> </span>simctl<span class="w"> </span>list<span class="w"> </span>devices<span class="w"> </span>booted
+</code></pre></div>
+<p>For WDA errors, inspect the underlying Xcode build/launch failure first. Real-device sessions also depend on code signing, provisioning, Developer Mode, and trust. Reinstalling Xcode is rarely the first useful step.</p>
+<h3 id="114-element-synchronization">11.4 Element synchronization<a class="headerlink" href="#114-element-synchronization" title="Permanent link">&para;</a></h3>
+<p>An element can be visible but not yet interactable. Use an explicit wait for a meaningful condition; it will not repair an incorrect locator.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">io.appium.java_client.AppiumBy</span><span class="p">;</span>
+<a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">java.time.Duration</span><span class="p">;</span>
+<a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">org.openqa.selenium.WebElement</span><span class="p">;</span>
+<a id="__codelineno-31-4" name="__codelineno-31-4" href="#__codelineno-31-4"></a><span class="kn">import</span><span class="w"> </span><span class="nn">org.openqa.selenium.support.ui.ExpectedConditions</span><span class="p">;</span>
+<a id="__codelineno-31-5" name="__codelineno-31-5" href="#__codelineno-31-5"></a><span class="kn">import</span><span class="w"> </span><span class="nn">org.openqa.selenium.support.ui.WebDriverWait</span><span class="p">;</span>
+<a id="__codelineno-31-6" name="__codelineno-31-6" href="#__codelineno-31-6"></a>
+<a id="__codelineno-31-7" name="__codelineno-31-7" href="#__codelineno-31-7"></a><span class="n">WebDriverWait</span><span class="w"> </span><span class="n">wait</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">WebDriverWait</span><span class="p">(</span><span class="n">driver</span><span class="p">,</span><span class="w"> </span><span class="n">Duration</span><span class="p">.</span><span class="na">ofSeconds</span><span class="p">(</span><span class="mi">15</span><span class="p">));</span>
+<a id="__codelineno-31-8" name="__codelineno-31-8" href="#__codelineno-31-8"></a><span class="n">WebElement</span><span class="w"> </span><span class="n">button</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">wait</span><span class="p">.</span><span class="na">until</span><span class="p">(</span>
+<a id="__codelineno-31-9" name="__codelineno-31-9" href="#__codelineno-31-9"></a><span class="w">    </span><span class="n">ExpectedConditions</span><span class="p">.</span><span class="na">elementToBeClickable</span><span class="p">(</span>
+<a id="__codelineno-31-10" name="__codelineno-31-10" href="#__codelineno-31-10"></a><span class="w">        </span><span class="n">AppiumBy</span><span class="p">.</span><span class="na">accessibilityId</span><span class="p">(</span><span class="s">"loginButton"</span><span class="p">)</span>
+<a id="__codelineno-31-11" name="__codelineno-31-11" href="#__codelineno-31-11"></a><span class="w">    </span><span class="p">)</span>
+<a id="__codelineno-31-12" name="__codelineno-31-12" href="#__codelineno-31-12"></a><span class="p">);</span>
+<a id="__codelineno-31-13" name="__codelineno-31-13" href="#__codelineno-31-13"></a><span class="n">button</span><span class="p">.</span><span class="na">click</span><span class="p">();</span>
+</code></pre></div>
+<h3 id="115-capture-failure-evidence">11.5 Capture failure evidence<a class="headerlink" href="#115-capture-failure-evidence" title="Permanent link">&para;</a></h3>
+<p>Save the <strong>session ID</strong>, device/OS information, Appium server logs, relevant device logs, screenshot, and page source. Use unique filenames for parallel runs.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">java.nio.file.Files</span><span class="p">;</span>
+<a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">java.nio.file.Path</span><span class="p">;</span>
+<a id="__codelineno-32-3" name="__codelineno-32-3" href="#__codelineno-32-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">org.openqa.selenium.OutputType</span><span class="p">;</span>
+<a id="__codelineno-32-4" name="__codelineno-32-4" href="#__codelineno-32-4"></a><span class="kn">import</span><span class="w"> </span><span class="nn">org.openqa.selenium.TakesScreenshot</span><span class="p">;</span>
+<a id="__codelineno-32-5" name="__codelineno-32-5" href="#__codelineno-32-5"></a>
+<a id="__codelineno-32-6" name="__codelineno-32-6" href="#__codelineno-32-6"></a><span class="n">Path</span><span class="w"> </span><span class="n">target</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Path</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="s">"screenshots"</span><span class="p">,</span><span class="w"> </span><span class="s">"failure.png"</span><span class="p">);</span>
+<a id="__codelineno-32-7" name="__codelineno-32-7" href="#__codelineno-32-7"></a><span class="n">Files</span><span class="p">.</span><span class="na">createDirectories</span><span class="p">(</span><span class="n">target</span><span class="p">.</span><span class="na">getParent</span><span class="p">());</span>
+<a id="__codelineno-32-8" name="__codelineno-32-8" href="#__codelineno-32-8"></a><span class="n">Files</span><span class="p">.</span><span class="na">write</span><span class="p">(</span>
+<a id="__codelineno-32-9" name="__codelineno-32-9" href="#__codelineno-32-9"></a><span class="w">    </span><span class="n">target</span><span class="p">,</span>
+<a id="__codelineno-32-10" name="__codelineno-32-10" href="#__codelineno-32-10"></a><span class="w">    </span><span class="p">((</span><span class="n">TakesScreenshot</span><span class="p">)</span><span class="w"> </span><span class="n">driver</span><span class="p">).</span><span class="na">getScreenshotAs</span><span class="p">(</span><span class="n">OutputType</span><span class="p">.</span><span class="na">BYTES</span><span class="p">)</span>
+<a id="__codelineno-32-11" name="__codelineno-32-11" href="#__codelineno-32-11"></a><span class="p">);</span>
+</code></pre></div>
+<p>Screenshots may contain personal or financial data. Restrict access and redact sensitive content before publishing evidence.</p>
+<h2 id="12-frequently-asked-questions-references">12. Frequently Asked Questions &amp; References<a class="headerlink" href="#12-frequently-asked-questions-references" title="Permanent link">&para;</a></h2>
+<h3 id="frequently-asked-questions">Frequently asked questions<a class="headerlink" href="#frequently-asked-questions" title="Permanent link">&para;</a></h3>
+<p><strong>Q1. Is Appium a test runner?</strong></p>
+<p>No. Appium is a mobile automation framework that exposes WebDriver-based commands for interacting with Android and iOS applications. It does not independently organize test cases, run assertions, or produce a complete test execution lifecycle. In a Java automation project, you typically use <strong>TestNG</strong>, <strong>JUnit</strong>, or <strong>Cucumber</strong> to manage tests while the Appium Java Client communicates with the device through the Appium server.</p>
+<p><strong>Q2. Why is Node.js needed if tests are written in Java?</strong></p>
+<p>Appium's server is built in the <strong>Node.js ecosystem</strong>, so Node.js is needed to install and run that server. Your Java tests execute in a separate JVM and use the Appium Java Client to send WebDriver commands over HTTP. The server receives those commands and delegates them to a platform driver such as UiAutomator2 or XCUITest, so the test language and server runtime do not need to be the same.</p>
+<p><strong>Q3. Can Appium automate native, hybrid, and mobile web applications?</strong></p>
+<p>Yes. Appium can automate <strong>native applications</strong> through platform-specific automation drivers and <strong>mobile websites</strong> through supported mobile browsers. For <strong>hybrid applications</strong>, tests may need to switch between the native context and an available WebView context to interact with embedded web content. The exact setup depends on the device, browser or WebView version, installed driver, and application configuration.</p>
+<p><strong>Q4. Is Appium Inspector required?</strong></p>
+<p>No. Appium Inspector is an optional tool that helps you explore the application UI hierarchy, inspect element attributes, and try locators or commands. Automated tests can run without Inspector as long as the Appium server, platform driver, device, and test framework are configured correctly. Inspector is especially useful while developing or troubleshooting locators, but it is not part of the required test execution flow.</p>
+<p><strong>Q5. Can one Appium server automate Android and iOS?</strong></p>
+<p>Yes, an Appium server can have both <strong>UiAutomator2</strong> and <strong>XCUITest</strong> drivers installed, provided the versions are compatible. Each session selects its automation backend through capabilities such as <code>platformName</code> and <code>appium:automationName</code>. However, local iOS automation requires a macOS environment with Xcode; on a Windows or Linux machine, Java tests can instead connect to a remote macOS Appium host for iOS execution.</p>
+<p><strong>Q6. Can one Appium server handle multiple sessions?</strong></p>
+<p>Potentially yes, depending on the installed drivers and how the environment is configured. Parallel sessions require separate devices or simulators and correctly isolated driver-specific resources, such as Android <code>systemPort</code> values or iOS WebDriverAgent ports where applicable. Simply assigning different Appium server ports is not sufficient to prevent device and automation-service conflicts, and not every driver setup supports the same level of concurrency.</p>
+<p><strong>Q7. Is application source code required?</strong></p>
+<p>Usually no. Appium interacts with the installed application through the operating system's automation interfaces, so you can often automate an app without access to its source repository. You still need a testable build, appropriate device access, and reliable ways to identify UI elements. Collaboration with developers can improve test stability by adding accessibility identifiers, predictable application states, or test-specific configuration where appropriate.</p>
+<p><strong>Q8. What is the difference between Appium and Selenium?</strong></p>
+<p>Both use WebDriver concepts, but their primary targets differ. <strong>Selenium</strong> is mainly used for browser automation, whereas <strong>Appium</strong> extends WebDriver-style automation to mobile applications through Android and iOS platform drivers. Appium also supports mobile-specific operations and application contexts that are not part of ordinary desktop browser automation, such as native app interaction and driver-specific mobile gestures.</p>
+<p><strong>Q9. Can Appium run offline?</strong></p>
+<p>Yes, local Appium tests can run without internet access after the required server packages, platform drivers, SDK tools, application builds, and devices are available. Your tests must also avoid dependencies on external services that require connectivity, such as cloud device farms or live backend endpoints. Initial installation, package updates, remote infrastructure, and some application workflows may still require a network connection.</p>
+<p><strong>Q10. What happens after <code>driver.quit()</code>?</strong></p>
+<p>Calling <code>driver.quit()</code> ends the current WebDriver session and releases resources associated with that session, according to the platform driver's behavior. The driver object should not be used to send further commands for that terminated session; a new session must be created for subsequent automation. Importantly, <code>driver.quit()</code> does <strong>not</strong> normally stop the Appium server itself, so an externally managed server can remain available for other tests or sessions.</p>
+<h3 id="official-references">Official references<a class="headerlink" href="#official-references" title="Permanent link">&para;</a></h3>
+<ul>
+<li><a href="https://appium.io/docs/en/2.0/">Appium 2 documentation</a></li>
+<li><a href="https://github.com/appium/java-client">Appium Java Client</a></li>
+<li><a href="https://github.com/appium/appium-uiautomator2-driver">UiAutomator2 Driver</a></li>
+<li><a href="https://github.com/appium/appium-xcuitest-driver">XCUITest Driver</a></li>
+<li><a href="https://www.w3.org/TR/webdriver/">W3C WebDriver specification</a></li>
+<li><a href="https://developer.android.com/tools/adb">Android Debug Bridge documentation</a></li>
+<li><a href="https://developer.apple.com/documentation/xctest">Apple XCTest documentation</a></li>
+</ul>
+<hr />
+<p><strong>Related documentation:</strong> Driver Initialization &amp; Capabilities; Element Locators; Mobile Gestures; Waits &amp; Synchronization; Application Lifecycle; Native/Hybrid/Mobile Web; Device Management; Parallel Execution; Advanced Troubleshooting.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "navigation.instant", "navigation.tracking", "navigation.indexes", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

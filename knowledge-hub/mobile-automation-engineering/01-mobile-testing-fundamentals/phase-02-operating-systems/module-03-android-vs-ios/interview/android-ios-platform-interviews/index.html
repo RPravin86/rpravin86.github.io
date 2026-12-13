@@ -1,0 +1,4672 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Technical documentation for QA Automation Engineers">
+      
+      
+      
+      
+        <link rel="prev" href="../../hands-on/android-ios-platform-diagnostics/">
+      
+      
+        <link rel="next" href="../../../assessments/phase-02-mcq/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+    
+    
+      
+        <title>Interview - QA Automation Knowledge Hub</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#preparation-guidance" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../../../.." title="QA Automation Knowledge Hub" class="md-header__button md-logo" aria-label="QA Automation Knowledge Hub" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            QA Automation Knowledge Hub
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Interview
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../../../../java/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Java
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../../../../selenium/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Selenium
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../../../../appium/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Appium
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../../../../rest-assured/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  REST Assured
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../../../../playwright/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Playwright
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../../../../github-actions/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  GitHub Actions
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../../../../ci-cd/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  CI/CD
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../../../../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Mobile Automation Engineering
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../../../.." title="QA Automation Knowledge Hub" class="md-nav__button md-logo" aria-label="QA Automation Knowledge Hub" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    QA Automation Knowledge Hub
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../../../java/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Java
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Java
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../../../selenium/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Selenium
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Selenium
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../../../appium/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appium
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Appium
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../../appium/01-appium-architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    01 - Appium Architecture & Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../../../rest-assured/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    REST Assured
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    REST Assured
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../../../playwright/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Playwright
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Playwright
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../../../github-actions/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitHub Actions
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    GitHub Actions
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../../../ci-cd/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CI/CD
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CI/CD
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mobile Automation Engineering
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Mobile Automation Engineering
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    01 — Mobile Testing Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9_2" id="__nav_9_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_9_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    01 — Mobile Testing Fundamentals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_2_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../phase-01-foundations/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phase 01 — Foundations
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9_2_2" id="__nav_9_2_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_9_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Phase 01 — Foundations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_2_2_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../phase-01-foundations/module-01-mobile-applications/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    M01 — Introduction to Mobile Applications
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9_2_2_2" id="__nav_9_2_2_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_9_2_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_2_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    M01 — Introduction to Mobile Applications
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../phase-01-foundations/module-01-mobile-applications/assessments/coding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coding
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../phase-01-foundations/module-01-mobile-applications/assessments/mcq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mcq
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../phase-01-foundations/module-01-mobile-applications/assessments/scenarios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scenarios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../phase-01-foundations/module-01-mobile-applications/hands-on/lab-01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 01
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../phase-01-foundations/module-01-mobile-applications/interview/questions-and-answers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Questions And Answers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_2_2_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../phase-01-foundations/module-02-testing-fundamentals/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    M02 — Mobile Testing Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9_2_2_3" id="__nav_9_2_2_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_9_2_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_2_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    M02 — Mobile Testing Fundamentals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../phase-01-foundations/module-02-testing-fundamentals/assessments/assessment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assessment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../phase-01-foundations/module-02-testing-fundamentals/hands-on/lab-01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 01
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../phase-01-foundations/module-02-testing-fundamentals/interview/questions-and-answers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Questions And Answers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_2_2_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../phase-01-foundations/module-03-testing-strategy/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    M03 — Mobile Testing Strategy
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9_2_2_4" id="__nav_9_2_2_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_9_2_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_2_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    M03 — Mobile Testing Strategy
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../phase-01-foundations/module-03-testing-strategy/assessments/assessment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assessment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../phase-01-foundations/module-03-testing-strategy/hands-on/lab-01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 01
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../phase-01-foundations/module-03-testing-strategy/interview/questions-and-answers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Questions And Answers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../phase-01-foundations/assessments/phase-01-assessment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phase Consolidation Assessment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_2_3" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phase 02 — Mobile Operating Systems & Architecture
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9_2_3" id="__nav_9_2_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_9_2_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_9_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Phase 02 — Mobile Operating Systems & Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_2_3_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../module-01-android-architecture/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    M01 — Android Architecture & Internals
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9_2_3_2" id="__nav_9_2_3_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_9_2_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_2_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    M01 — Android Architecture & Internals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../module-01-android-architecture/assessments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assessment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../module-01-android-architecture/hands-on/lab-01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 01
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../module-01-android-architecture/hands-on/lab-02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 02
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../module-01-android-architecture/interview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_2_3_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../module-02-ios-architecture/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    M02 — iOS Architecture & Internals
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9_2_3_3" id="__nav_9_2_3_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_9_2_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_2_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    M02 — iOS Architecture & Internals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../module-02-ios-architecture/assessments/ios-architecture-assessment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assessment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../module-02-ios-architecture/hands-on/ios-architecture-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../module-02-ios-architecture/interview/ios-architecture-interview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_2_3_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    M03 — Android vs iOS Platform Engineering
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9_2_3_4" id="__nav_9_2_3_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_9_2_3_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_9_2_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    M03 — Android vs iOS Platform Engineering
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../assessments/android-ios-platform-assessment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assessment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hands-on/android-ios-platform-diagnostics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interview
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#preparation-guidance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Preparation guidance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#question-inventory-and-distribution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Question inventory and distribution
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#int-01-how-would-you-explain-the-architectural-differences-between-android-and-ios-to-an-automation-team" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INT-01 — How would you explain the architectural differences between Android and iOS to an automation team?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="INT-01 — How would you explain the architectural differences between Android and iOS to an automation team?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-interview-ready-answer-natural-spoken-delivery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Interview-ready answer (natural spoken delivery)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-answer-structure-talking-points" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Answer structure / talking points
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-technical-explanation-engineering-boundaries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Technical explanation / engineering boundaries
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-follow-up-question-and-concise-answer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Follow-up question and concise answer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-common-interview-mistakes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Common interview mistakes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#int-02-a-kyc-camera-preview-fails-only-on-one-android-model-but-works-on-iphone-how-do-you-isolate-the-failing-layer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INT-02 — A KYC camera preview fails only on one Android model but works on iPhone. How do you isolate the failing layer?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="INT-02 — A KYC camera preview fails only on one Android model but works on iPhone. How do you isolate the failing layer?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-interview-ready-answer-natural-spoken-delivery_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Interview-ready answer (natural spoken delivery)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-answer-structure-talking-points_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Answer structure / talking points
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-technical-explanation-engineering-boundaries_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Technical explanation / engineering boundaries
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-follow-up-question-and-concise-answer_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Follow-up question and concise answer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-common-interview-mistakes_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Common interview mistakes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#int-03-what-is-the-difference-between-an-android-activity-lifecycle-an-ios-scene-lifecycle-and-application-process-lifetime" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INT-03 — What is the difference between an Android Activity lifecycle, an iOS scene lifecycle and application process lifetime?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="INT-03 — What is the difference between an Android Activity lifecycle, an iOS scene lifecycle and application process lifetime?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-interview-ready-answer-natural-spoken-delivery_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Interview-ready answer (natural spoken delivery)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-answer-structure-talking-points_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Answer structure / talking points
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-technical-explanation-engineering-boundaries_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Technical explanation / engineering boundaries
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-follow-up-question-and-concise-answer_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Follow-up question and concise answer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-common-interview-mistakes_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Common interview mistakes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#int-04-an-appium-checkout-test-times-out-after-the-app-resumes-how-would-you-distinguish-process-death-ui-freeze-and-automation-failure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INT-04 — An Appium checkout test times out after the app resumes. How would you distinguish process death, UI freeze and automation failure?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="INT-04 — An Appium checkout test times out after the app resumes. How would you distinguish process death, UI freeze and automation failure?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-interview-ready-answer-natural-spoken-delivery_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Interview-ready answer (natural spoken delivery)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-answer-structure-talking-points_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Answer structure / talking points
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-technical-explanation-engineering-boundaries_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Technical explanation / engineering boundaries
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-follow-up-question-and-concise-answer_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Follow-up question and concise answer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-common-interview-mistakes_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Common interview mistakes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#int-05-how-do-android-and-ios-differ-in-local-storage-and-secure-credential-handling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INT-05 — How do Android and iOS differ in local storage and secure credential handling?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="INT-05 — How do Android and iOS differ in local storage and secure credential handling?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-interview-ready-answer-natural-spoken-delivery_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Interview-ready answer (natural spoken delivery)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-answer-structure-talking-points_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Answer structure / talking points
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-technical-explanation-engineering-boundaries_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Technical explanation / engineering boundaries
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-follow-up-question-and-concise-answer_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Follow-up question and concise answer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-common-interview-mistakes_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Common interview mistakes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#int-06-a-shopping-cart-survives-reinstall-on-android-but-not-ios-how-would-you-investigate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INT-06 — A shopping cart survives reinstall on Android but not iOS. How would you investigate?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="INT-06 — A shopping cart survives reinstall on Android but not iOS. How would you investigate?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-interview-ready-answer-natural-spoken-delivery_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Interview-ready answer (natural spoken delivery)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-answer-structure-talking-points_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Answer structure / talking points
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-technical-explanation-engineering-boundaries_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Technical explanation / engineering boundaries
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-follow-up-question-and-concise-answer_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Follow-up question and concise answer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-common-interview-mistakes_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Common interview mistakes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#int-07-compare-android-runtime-permissions-with-ios-entitlements-and-privacy-authorization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INT-07 — Compare Android runtime permissions with iOS entitlements and privacy authorization.
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="INT-07 — Compare Android runtime permissions with iOS entitlements and privacy authorization.">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-interview-ready-answer-natural-spoken-delivery_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Interview-ready answer (natural spoken delivery)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-answer-structure-talking-points_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Answer structure / talking points
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-technical-explanation-engineering-boundaries_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Technical explanation / engineering boundaries
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-follow-up-question-and-concise-answer_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Follow-up question and concise answer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-common-interview-mistakes_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Common interview mistakes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#int-08-how-would-you-test-background-synchronization-reliably-on-android-and-ios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INT-08 — How would you test background synchronization reliably on Android and iOS?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="INT-08 — How would you test background synchronization reliably on Android and iOS?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-interview-ready-answer-natural-spoken-delivery_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Interview-ready answer (natural spoken delivery)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-answer-structure-talking-points_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Answer structure / talking points
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-technical-explanation-engineering-boundaries_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Technical explanation / engineering boundaries
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-follow-up-question-and-concise-answer_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Follow-up question and concise answer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-common-interview-mistakes_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Common interview mistakes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#int-09-what-should-a-mobile-tester-check-when-an-app-resumes-with-incomplete-data-after-an-os-resource-constraint" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INT-09 — What should a mobile tester check when an app resumes with incomplete data after an OS resource constraint?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="INT-09 — What should a mobile tester check when an app resumes with incomplete data after an OS resource constraint?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-interview-ready-answer-natural-spoken-delivery_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Interview-ready answer (natural spoken delivery)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-answer-structure-talking-points_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Answer structure / talking points
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-technical-explanation-engineering-boundaries_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Technical explanation / engineering boundaries
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-follow-up-question-and-concise-answer_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Follow-up question and concise answer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-common-interview-mistakes_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Common interview mistakes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#int-10-appium-tests-pass-on-android-but-fail-to-initialize-on-real-ios-ci-what-is-your-investigation-path" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INT-10 — Appium tests pass on Android but fail to initialize on real iOS CI. What is your investigation path?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="INT-10 — Appium tests pass on Android but fail to initialize on real iOS CI. What is your investigation path?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-interview-ready-answer-natural-spoken-delivery_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Interview-ready answer (natural spoken delivery)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-answer-structure-talking-points_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Answer structure / talking points
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-technical-explanation-engineering-boundaries_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Technical explanation / engineering boundaries
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-follow-up-question-and-concise-answer_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Follow-up question and concise answer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-common-interview-mistakes_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Common interview mistakes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#interview-practice-and-review-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interview practice and review checklist
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#static-qa-and-traceability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Static QA and traceability
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_2_3_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_9_2_3_5" id="__nav_9_2_3_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Consolidated Assessment
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_9_2_3_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_2_3_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Consolidated Assessment
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../assessments/phase-02-mcq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCQs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../assessments/phase-02-practical/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practicals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../assessments/phase-02-interview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interview Questions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#preparation-guidance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Preparation guidance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#question-inventory-and-distribution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Question inventory and distribution
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#int-01-how-would-you-explain-the-architectural-differences-between-android-and-ios-to-an-automation-team" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INT-01 — How would you explain the architectural differences between Android and iOS to an automation team?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="INT-01 — How would you explain the architectural differences between Android and iOS to an automation team?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-interview-ready-answer-natural-spoken-delivery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Interview-ready answer (natural spoken delivery)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-answer-structure-talking-points" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Answer structure / talking points
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-technical-explanation-engineering-boundaries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Technical explanation / engineering boundaries
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-follow-up-question-and-concise-answer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Follow-up question and concise answer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-common-interview-mistakes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Common interview mistakes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#int-02-a-kyc-camera-preview-fails-only-on-one-android-model-but-works-on-iphone-how-do-you-isolate-the-failing-layer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INT-02 — A KYC camera preview fails only on one Android model but works on iPhone. How do you isolate the failing layer?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="INT-02 — A KYC camera preview fails only on one Android model but works on iPhone. How do you isolate the failing layer?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-interview-ready-answer-natural-spoken-delivery_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Interview-ready answer (natural spoken delivery)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-answer-structure-talking-points_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Answer structure / talking points
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-technical-explanation-engineering-boundaries_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Technical explanation / engineering boundaries
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-follow-up-question-and-concise-answer_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Follow-up question and concise answer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-common-interview-mistakes_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Common interview mistakes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#int-03-what-is-the-difference-between-an-android-activity-lifecycle-an-ios-scene-lifecycle-and-application-process-lifetime" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INT-03 — What is the difference between an Android Activity lifecycle, an iOS scene lifecycle and application process lifetime?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="INT-03 — What is the difference between an Android Activity lifecycle, an iOS scene lifecycle and application process lifetime?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-interview-ready-answer-natural-spoken-delivery_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Interview-ready answer (natural spoken delivery)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-answer-structure-talking-points_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Answer structure / talking points
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-technical-explanation-engineering-boundaries_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Technical explanation / engineering boundaries
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-follow-up-question-and-concise-answer_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Follow-up question and concise answer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-common-interview-mistakes_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Common interview mistakes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#int-04-an-appium-checkout-test-times-out-after-the-app-resumes-how-would-you-distinguish-process-death-ui-freeze-and-automation-failure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INT-04 — An Appium checkout test times out after the app resumes. How would you distinguish process death, UI freeze and automation failure?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="INT-04 — An Appium checkout test times out after the app resumes. How would you distinguish process death, UI freeze and automation failure?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-interview-ready-answer-natural-spoken-delivery_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Interview-ready answer (natural spoken delivery)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-answer-structure-talking-points_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Answer structure / talking points
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-technical-explanation-engineering-boundaries_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Technical explanation / engineering boundaries
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-follow-up-question-and-concise-answer_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Follow-up question and concise answer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-common-interview-mistakes_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Common interview mistakes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#int-05-how-do-android-and-ios-differ-in-local-storage-and-secure-credential-handling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INT-05 — How do Android and iOS differ in local storage and secure credential handling?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="INT-05 — How do Android and iOS differ in local storage and secure credential handling?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-interview-ready-answer-natural-spoken-delivery_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Interview-ready answer (natural spoken delivery)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-answer-structure-talking-points_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Answer structure / talking points
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-technical-explanation-engineering-boundaries_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Technical explanation / engineering boundaries
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-follow-up-question-and-concise-answer_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Follow-up question and concise answer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-common-interview-mistakes_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Common interview mistakes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#int-06-a-shopping-cart-survives-reinstall-on-android-but-not-ios-how-would-you-investigate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INT-06 — A shopping cart survives reinstall on Android but not iOS. How would you investigate?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="INT-06 — A shopping cart survives reinstall on Android but not iOS. How would you investigate?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-interview-ready-answer-natural-spoken-delivery_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Interview-ready answer (natural spoken delivery)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-answer-structure-talking-points_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Answer structure / talking points
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-technical-explanation-engineering-boundaries_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Technical explanation / engineering boundaries
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-follow-up-question-and-concise-answer_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Follow-up question and concise answer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-common-interview-mistakes_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Common interview mistakes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#int-07-compare-android-runtime-permissions-with-ios-entitlements-and-privacy-authorization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INT-07 — Compare Android runtime permissions with iOS entitlements and privacy authorization.
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="INT-07 — Compare Android runtime permissions with iOS entitlements and privacy authorization.">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-interview-ready-answer-natural-spoken-delivery_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Interview-ready answer (natural spoken delivery)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-answer-structure-talking-points_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Answer structure / talking points
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-technical-explanation-engineering-boundaries_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Technical explanation / engineering boundaries
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-follow-up-question-and-concise-answer_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Follow-up question and concise answer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-common-interview-mistakes_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Common interview mistakes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#int-08-how-would-you-test-background-synchronization-reliably-on-android-and-ios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INT-08 — How would you test background synchronization reliably on Android and iOS?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="INT-08 — How would you test background synchronization reliably on Android and iOS?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-interview-ready-answer-natural-spoken-delivery_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Interview-ready answer (natural spoken delivery)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-answer-structure-talking-points_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Answer structure / talking points
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-technical-explanation-engineering-boundaries_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Technical explanation / engineering boundaries
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-follow-up-question-and-concise-answer_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Follow-up question and concise answer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-common-interview-mistakes_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Common interview mistakes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#int-09-what-should-a-mobile-tester-check-when-an-app-resumes-with-incomplete-data-after-an-os-resource-constraint" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INT-09 — What should a mobile tester check when an app resumes with incomplete data after an OS resource constraint?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="INT-09 — What should a mobile tester check when an app resumes with incomplete data after an OS resource constraint?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-interview-ready-answer-natural-spoken-delivery_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Interview-ready answer (natural spoken delivery)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-answer-structure-talking-points_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Answer structure / talking points
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-technical-explanation-engineering-boundaries_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Technical explanation / engineering boundaries
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-follow-up-question-and-concise-answer_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Follow-up question and concise answer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-common-interview-mistakes_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Common interview mistakes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#int-10-appium-tests-pass-on-android-but-fail-to-initialize-on-real-ios-ci-what-is-your-investigation-path" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INT-10 — Appium tests pass on Android but fail to initialize on real iOS CI. What is your investigation path?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="INT-10 — Appium tests pass on Android but fail to initialize on real iOS CI. What is your investigation path?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-interview-ready-answer-natural-spoken-delivery_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Interview-ready answer (natural spoken delivery)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-answer-structure-talking-points_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Answer structure / talking points
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-technical-explanation-engineering-boundaries_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Technical explanation / engineering boundaries
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-follow-up-question-and-concise-answer_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Follow-up question and concise answer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-common-interview-mistakes_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Common interview mistakes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#interview-practice-and-review-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interview practice and review checklist
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#static-qa-and-traceability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Static QA and traceability
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="module-03-android-vs-ios-platform-engineering-interview-preparation">Module 03 — Android vs iOS Platform Engineering: Interview Preparation<a class="headerlink" href="#module-03-android-vs-ios-platform-engineering-interview-preparation" title="Permanent link">&para;</a></h1>
+<p><strong>Artifact:</strong> <code>MAE-MTF-P02-M03-INT-01-V0.1</code><br />
+<strong>Status:</strong> Draft candidate for approval; spoken timings estimated, not measured<br />
+<strong>Author:</strong> Pravin Ranjane<br />
+<strong>Standard:</strong> MAE-STD-001 V1.3, STD-11<br />
+<strong>Source baseline:</strong> Approved <code>MAE-MTF-P02-M03-DOC-01-V0.1.md</code>; approved <code>MAE-MTF-P02-M03-LAB-01-V0.1.md</code>; approved assessment <code>MAE-MTF-P02-M03-ASM-01-V0.1.md</code> and six-topic syllabus outline.<br />
+<strong>Scope:</strong> Android–iOS platform architecture, process and UI lifecycle, storage, permission/security, background execution and test infrastructure. All answers are educational explanations; do <strong>not</strong> imply that a specific incident was personally executed, that a lab was passed, or that an iOS device run was performed.</p>
+<h2 id="preparation-guidance">Preparation guidance<a class="headerlink" href="#preparation-guidance" title="Permanent link">&para;</a></h2>
+<p>Speak naturally rather than reading technical bullets aloud. Times below are <em>estimated individual delivery budgets</em>, not actual speech measurements. The three spoken points form a full answer; use the independent structure section as a mental outline. Tailor device/build details to evidence from an actual interview scenario. For deeper follow-ups, offer a concrete diagnostic before recommending extra waits or policy-bypassing workarounds.</p>
+<h2 id="question-inventory-and-distribution">Question inventory and distribution<a class="headerlink" href="#question-inventory-and-distribution" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Syllabus</th>
+<th>Difficulty</th>
+<th>Spoken duration</th>
+<th>Focus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>INT-01</td>
+<td>T01</td>
+<td>L2</td>
+<td>50s</td>
+<td>How would you explain the architectural differences between Android and iOS to an automation team?</td>
+</tr>
+<tr>
+<td>INT-02</td>
+<td>T01</td>
+<td>L3</td>
+<td>50s</td>
+<td>A KYC camera preview fails only on one Android model but works on iPhone. How do you isolate the failing layer?</td>
+</tr>
+<tr>
+<td>INT-03</td>
+<td>T02</td>
+<td>L3</td>
+<td>50s</td>
+<td>What is the difference between an Android Activity lifecycle, an iOS scene lifecycle and application process lifetime?</td>
+</tr>
+<tr>
+<td>INT-04</td>
+<td>T02</td>
+<td>L4</td>
+<td>60s</td>
+<td>An Appium checkout test times out after the app resumes. How would you distinguish process death, UI freeze and automation failure?</td>
+</tr>
+<tr>
+<td>INT-05</td>
+<td>T03</td>
+<td>L3</td>
+<td>50s</td>
+<td>How do Android and iOS differ in local storage and secure credential handling?</td>
+</tr>
+<tr>
+<td>INT-06</td>
+<td>T03</td>
+<td>L4</td>
+<td>60s</td>
+<td>A shopping cart survives reinstall on Android but not iOS. How would you investigate?</td>
+</tr>
+<tr>
+<td>INT-07</td>
+<td>T04</td>
+<td>L3</td>
+<td>50s</td>
+<td>Compare Android runtime permissions with iOS entitlements and privacy authorization.</td>
+</tr>
+<tr>
+<td>INT-08</td>
+<td>T05</td>
+<td>L4</td>
+<td>60s</td>
+<td>How would you test background synchronization reliably on Android and iOS?</td>
+</tr>
+<tr>
+<td>INT-09</td>
+<td>T05</td>
+<td>L3</td>
+<td>50s</td>
+<td>What should a mobile tester check when an app resumes with incomplete data after an OS resource constraint?</td>
+</tr>
+<tr>
+<td>INT-10</td>
+<td>T06</td>
+<td>L4</td>
+<td>60s</td>
+<td>Appium tests pass on Android but fail to initialize on real iOS CI. What is your investigation path?</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="int-01-how-would-you-explain-the-architectural-differences-between-android-and-ios-to-an-automation-team">INT-01 — How would you explain the architectural differences between Android and iOS to an automation team?<a class="headerlink" href="#int-01-how-would-you-explain-the-architectural-differences-between-android-and-ios-to-an-automation-team" title="Permanent link">&para;</a></h2>
+<p><strong>Question ID:</strong> MTF-P02-M03-INT-01<br />
+<strong>Topic:</strong> T01<br />
+<strong>Difficulty:</strong> L2<br />
+<strong>Category:</strong> Mobile Testing Fundamentals / Android vs iOS Platform Engineering<br />
+<strong>Estimated spoken delivery:</strong> 50 seconds (three point-level budgets: 15 + 20 + 15 seconds)<br />
+<strong>Source:</strong> Approved Module 03 article, topic T01; LAB-01 diagnostic evidence principles.</p>
+<h3 id="1-interview-ready-answer-natural-spoken-delivery">1. Interview-ready answer (natural spoken delivery)<a class="headerlink" href="#1-interview-ready-answer-natural-spoken-delivery" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Point 1 — 15s:</strong> I first compare responsibilities, not boxes in a diagram. Android applications use framework APIs, ART or native execution, system services and a Linux kernel; iOS applications use UIKit or SwiftUI and service frameworks above Darwin and the XNU kernel.</li>
+<li><strong>Point 2 — 20s:</strong> Android may reach hardware through a HAL when applicable and uses Binder across service boundaries. On iOS, public framework calls and controlled system services mediate access. ART is not the Android equivalent of XNU, and a HAL is not a required hop for every API call.</li>
+<li><strong>Point 3 — 15s:</strong> For testing, I record the OS and build, then separate app logic, permission or policy, service availability and automation-driver failures. A camera-preview timeout alone is not proof of an OS problem.</li>
+</ul>
+<h3 id="2-answer-structure-talking-points">2. Answer structure / talking points<a class="headerlink" href="#2-answer-structure-talking-points" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Compare OS responsibilities instead of visually matching every layer.</li>
+<li>Distinguish runtime, kernel, framework and IPC/hardware paths.</li>
+<li>Connect layers to evidence-led QA troubleshooting.</li>
+</ol>
+<h3 id="3-technical-explanation-engineering-boundaries">3. Technical explanation / engineering boundaries<a class="headerlink" href="#3-technical-explanation-engineering-boundaries" title="Permanent link">&para;</a></h3>
+<p>Android ART executes Android application bytecode and native libraries run alongside it; Linux is the kernel. iOS XNU is a kernel; UIKit and SwiftUI are UI frameworks. An Android HAL is a hardware abstraction interface, whereas iOS hardware interaction is controlled by platform frameworks and services. Both diagrams in the approved article are conceptual dependencies, not call traces.</p>
+<h3 id="4-follow-up-question-and-concise-answer">4. Follow-up question and concise answer<a class="headerlink" href="#4-follow-up-question-and-concise-answer" title="Permanent link">&para;</a></h3>
+<p><strong>Q:</strong> Would you classify ART and XNU as equivalent?<br />
+<strong>A:</strong> No. ART is a managed execution runtime; XNU is an operating-system kernel. Compare Android Linux with XNU at the kernel-responsibility level, with caveats.</p>
+<h3 id="5-common-interview-mistakes">5. Common interview mistakes<a class="headerlink" href="#5-common-interview-mistakes" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Claiming every Android request traverses a HAL.</li>
+<li>Treating XNU as a Swift runtime or ART as a kernel.</li>
+<li>Diagnosing a camera defect from a single missing UI element.</li>
+</ul>
+<hr />
+<h2 id="int-02-a-kyc-camera-preview-fails-only-on-one-android-model-but-works-on-iphone-how-do-you-isolate-the-failing-layer">INT-02 — A KYC camera preview fails only on one Android model but works on iPhone. How do you isolate the failing layer?<a class="headerlink" href="#int-02-a-kyc-camera-preview-fails-only-on-one-android-model-but-works-on-iphone-how-do-you-isolate-the-failing-layer" title="Permanent link">&para;</a></h2>
+<p><strong>Question ID:</strong> MTF-P02-M03-INT-02<br />
+<strong>Topic:</strong> T01<br />
+<strong>Difficulty:</strong> L3<br />
+<strong>Category:</strong> Mobile Testing Fundamentals / Android vs iOS Platform Engineering<br />
+<strong>Estimated spoken delivery:</strong> 50 seconds (three point-level budgets: 15 + 20 + 15 seconds)<br />
+<strong>Source:</strong> Approved Module 03 article, topic T01; LAB-01 diagnostic evidence principles.</p>
+<h3 id="1-interview-ready-answer-natural-spoken-delivery_1">1. Interview-ready answer (natural spoken delivery)<a class="headerlink" href="#1-interview-ready-answer-natural-spoken-delivery_1" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Point 1 — 15s:</strong> I reproduce on the affected Android model and a control Android model using the same QA build, account and permission preconditions. I check whether the user denied camera access, whether the camera is occupied and whether the app reports a capture-session failure.</li>
+<li><strong>Point 2 — 20s:</strong> Then I correlate app and system logs with precise timestamps and the OS/build details. I distinguish framework or camera-service errors from device-specific integration; I do not call it a HAL defect without supporting evidence.</li>
+<li><strong>Point 3 — 15s:</strong> On iOS I compare only the expected business flow, not identical internal APIs. I also confirm whether the Appium locator or driver failed before the preview, and record a reproducible device matrix for developers.</li>
+</ul>
+<h3 id="2-answer-structure-talking-points_1">2. Answer structure / talking points<a class="headerlink" href="#2-answer-structure-talking-points_1" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Reproduce across controlled Android devices and authorization states.</li>
+<li>Correlate app, camera-service and device logs; avoid premature HAL attribution.</li>
+<li>Separate cross-platform behavior, automation and hardware evidence.</li>
+</ol>
+<h3 id="3-technical-explanation-engineering-boundaries_1">3. Technical explanation / engineering boundaries<a class="headerlink" href="#3-technical-explanation-engineering-boundaries_1" title="Permanent link">&para;</a></h3>
+<p>A camera request may fail at declaration/grant, app session setup, camera contention, service coordination or an OEM implementation. Appium cannot directly establish the root cause of a blank preview. An iOS successful flow narrows business behavior but does not prove Android implementation parity.</p>
+<h3 id="4-follow-up-question-and-concise-answer_1">4. Follow-up question and concise answer<a class="headerlink" href="#4-follow-up-question-and-concise-answer_1" title="Permanent link">&para;</a></h3>
+<p><strong>Q:</strong> Should you disable SELinux or root the affected device to debug?<br />
+<strong>A:</strong> No. Use an authorized QA device, app instrumentation and sanitized system logs; privilege escalation is not a valid first diagnostic.</p>
+<h3 id="5-common-interview-mistakes_1">5. Common interview mistakes<a class="headerlink" href="#5-common-interview-mistakes_1" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Assuming the iOS success proves the Android HAL is defective.</li>
+<li>Changing device permissions without authorization.</li>
+<li>Ignoring device and app version metadata.</li>
+</ul>
+<hr />
+<h2 id="int-03-what-is-the-difference-between-an-android-activity-lifecycle-an-ios-scene-lifecycle-and-application-process-lifetime">INT-03 — What is the difference between an Android Activity lifecycle, an iOS scene lifecycle and application process lifetime?<a class="headerlink" href="#int-03-what-is-the-difference-between-an-android-activity-lifecycle-an-ios-scene-lifecycle-and-application-process-lifetime" title="Permanent link">&para;</a></h2>
+<p><strong>Question ID:</strong> MTF-P02-M03-INT-03<br />
+<strong>Topic:</strong> T02<br />
+<strong>Difficulty:</strong> L3<br />
+<strong>Category:</strong> Mobile Testing Fundamentals / Android vs iOS Platform Engineering<br />
+<strong>Estimated spoken delivery:</strong> 50 seconds (three point-level budgets: 15 + 20 + 15 seconds)<br />
+<strong>Source:</strong> Approved Module 03 article, topic T02; LAB-01 diagnostic evidence principles.</p>
+<h3 id="1-interview-ready-answer-natural-spoken-delivery_2">1. Interview-ready answer (natural spoken delivery)<a class="headerlink" href="#1-interview-ready-answer-natural-spoken-delivery_2" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Point 1 — 15s:</strong> On Android an Activity is a UI component that can pause, stop or be recreated while the underlying app process remains alive. The OS can also reclaim a background process without a normal application crash.</li>
+<li><strong>Point 2 — 20s:</strong> On iOS the scene describes a user-interface lifecycle, while the app process may continue, be suspended or later be terminated according to OS policy. A scene entering the background is not proof that the whole process died.</li>
+<li><strong>Point 3 — 15s:</strong> In tests I capture process identifiers or approved lifecycle breadcrumbs, app and driver logs, and persisted business state. I test resume, recreation, OS reclaim and actual crash as distinct scenarios.</li>
+</ul>
+<h3 id="2-answer-structure-talking-points_2">2. Answer structure / talking points<a class="headerlink" href="#2-answer-structure-talking-points_2" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Android Activity and process are separate concepts.</li>
+<li>iOS scene and process are separate; suspension/termination are policy-controlled.</li>
+<li>Test distinct transitions and prove state with logs/checkpoints.</li>
+</ol>
+<h3 id="3-technical-explanation-engineering-boundaries_2">3. Technical explanation / engineering boundaries<a class="headerlink" href="#3-technical-explanation-engineering-boundaries_2" title="Permanent link">&para;</a></h3>
+<p>Activity recreation may happen for a configuration change without PID change. An iOS app may have scene transitions that do not correspond one-to-one with process transitions. Process termination cannot be inferred from silence in UI logs; corroborate process/crash evidence, and do not require a final teardown callback.</p>
+<h3 id="4-follow-up-question-and-concise-answer_2">4. Follow-up question and concise answer<a class="headerlink" href="#4-follow-up-question-and-concise-answer_2" title="Permanent link">&para;</a></h3>
+<p><strong>Q:</strong> Does pressing Home kill an Android app?<br />
+<strong>A:</strong> Not inherently. It changes foreground UI state and often process importance; process lifetime is separately managed by the system.</p>
+<h3 id="5-common-interview-mistakes_2">5. Common interview mistakes<a class="headerlink" href="#5-common-interview-mistakes_2" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Treating Activity or scene callbacks as process-exit events.</li>
+<li>Calling every relaunch a cold start without evidence.</li>
+<li>Assuming a final callback always executes before termination.</li>
+</ul>
+<hr />
+<h2 id="int-04-an-appium-checkout-test-times-out-after-the-app-resumes-how-would-you-distinguish-process-death-ui-freeze-and-automation-failure">INT-04 — An Appium checkout test times out after the app resumes. How would you distinguish process death, UI freeze and automation failure?<a class="headerlink" href="#int-04-an-appium-checkout-test-times-out-after-the-app-resumes-how-would-you-distinguish-process-death-ui-freeze-and-automation-failure" title="Permanent link">&para;</a></h2>
+<p><strong>Question ID:</strong> MTF-P02-M03-INT-04<br />
+<strong>Topic:</strong> T02<br />
+<strong>Difficulty:</strong> L4<br />
+<strong>Category:</strong> Mobile Testing Fundamentals / Android vs iOS Platform Engineering<br />
+<strong>Estimated spoken delivery:</strong> 60 seconds (three point-level budgets: 20 + 20 + 20 seconds)<br />
+<strong>Source:</strong> Approved Module 03 article, topic T02; LAB-01 diagnostic evidence principles.</p>
+<h3 id="1-interview-ready-answer-natural-spoken-delivery_3">1. Interview-ready answer (natural spoken delivery)<a class="headerlink" href="#1-interview-ready-answer-natural-spoken-delivery_3" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Point 1 — 20s:</strong> I first align timestamps for the test, app and device, and capture the exact transition the test performed. On Android I check the package process, relevant Activity state and Logcat or crash evidence. On iOS I inspect authorized app lifecycle logs, crash reports and visible scene state.</li>
+<li><strong>Point 2 — 20s:</strong> If the app is alive but the main thread is blocked, I look for responsiveness or thread evidence. If the app is responsive but Appium cannot find an element, I inspect accessibility state, stale references and driver-server logs, including WDA readiness on iOS.</li>
+<li><strong>Point 3 — 20s:</strong> Finally I validate whether the cart was saved locally or remotely using an API correlation ID. I classify the result as app, OS, backend, environment or automation only after the evidence separates these possibilities.</li>
+</ul>
+<h3 id="2-answer-structure-talking-points_3">2. Answer structure / talking points<a class="headerlink" href="#2-answer-structure-talking-points_3" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Timestamp-align test, app, OS and driver observations.</li>
+<li>Use process/crash/main-thread evidence versus accessibility/driver readiness.</li>
+<li>Correlate business persistence and assign evidence-based classification.</li>
+</ol>
+<h3 id="3-technical-explanation-engineering-boundaries_3">3. Technical explanation / engineering boundaries<a class="headerlink" href="#3-technical-explanation-engineering-boundaries_3" title="Permanent link">&para;</a></h3>
+<p>A WebDriver timeout is not a crash signature. Android <code>pidof</code> alone does not prove the resumed Activity is visible, and iOS <code>simctl list devices booted</code> does not prove the app process is active. Accessibility hierarchies may change after resume. On real iOS devices, WDA setup/signing failures can occur before the application under test starts.</p>
+<h3 id="4-follow-up-question-and-concise-answer_3">4. Follow-up question and concise answer<a class="headerlink" href="#4-follow-up-question-and-concise-answer_3" title="Permanent link">&para;</a></h3>
+<p><strong>Q:</strong> Would increasing implicit wait solve this reliably?<br />
+<strong>A:</strong> Not without diagnosis. A longer wait may hide synchronization symptoms but cannot fix an ANR, process termination or WDA startup failure.</p>
+<h3 id="5-common-interview-mistakes_3">5. Common interview mistakes<a class="headerlink" href="#5-common-interview-mistakes_3" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Calling a timeout proof of process death.</li>
+<li>Using force-stop and swipe-away as interchangeable lifecycle actions.</li>
+<li>Retrying without preserving logs and backend state.</li>
+</ul>
+<hr />
+<h2 id="int-05-how-do-android-and-ios-differ-in-local-storage-and-secure-credential-handling">INT-05 — How do Android and iOS differ in local storage and secure credential handling?<a class="headerlink" href="#int-05-how-do-android-and-ios-differ-in-local-storage-and-secure-credential-handling" title="Permanent link">&para;</a></h2>
+<p><strong>Question ID:</strong> MTF-P02-M03-INT-05<br />
+<strong>Topic:</strong> T03<br />
+<strong>Difficulty:</strong> L3<br />
+<strong>Category:</strong> Mobile Testing Fundamentals / Android vs iOS Platform Engineering<br />
+<strong>Estimated spoken delivery:</strong> 50 seconds (three point-level budgets: 15 + 20 + 15 seconds)<br />
+<strong>Source:</strong> Approved Module 03 article, topic T03; LAB-01 diagnostic evidence principles.</p>
+<h3 id="1-interview-ready-answer-natural-spoken-delivery_4">1. Interview-ready answer (natural spoken delivery)<a class="headerlink" href="#1-interview-ready-answer-natural-spoken-delivery_4" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Point 1 — 15s:</strong> I separate memory, local database, cache, secure credential storage, backup and backend state. Android typically provides app-private files, SQLite or Room and Android Keystore for protected keys. iOS provides sandbox data containers, SQLite or Core Data, and Keychain with different access rules.</li>
+<li><strong>Point 2 — 20s:</strong> Shared data needs platform-approved mechanisms: for example Android content-sharing contracts or iOS app groups where configured. Neither OS grants test automation unrestricted access to other applications’ private files.</li>
+<li><strong>Point 3 — 15s:</strong> For validation I map each business datum to its intended owner and persistence policy. I never conclude that uninstall universally clears credentials, account state or restored content.</li>
+</ul>
+<h3 id="2-answer-structure-talking-points_4">2. Answer structure / talking points<a class="headerlink" href="#2-answer-structure-talking-points_4" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Enumerate memory, cache, durable data, secure storage and server layers.</li>
+<li>Identify Android app-private/Keystore and iOS containers/Keychain.</li>
+<li>Verify persistence contract without universal uninstall assumptions.</li>
+</ol>
+<h3 id="3-technical-explanation-engineering-boundaries_4">3. Technical explanation / engineering boundaries<a class="headerlink" href="#3-technical-explanation-engineering-boundaries_4" title="Permanent link">&para;</a></h3>
+<p>Keystore primarily protects keys; an app may store encrypted blobs elsewhere. Keychain access groups and accessibility classes are independent of ordinary iOS container paths. Android scoped storage and backup policies, iOS backup and data-protection settings, and server-side state all influence what appears after reinstall.</p>
+<h3 id="4-follow-up-question-and-concise-answer_4">4. Follow-up question and concise answer<a class="headerlink" href="#4-follow-up-question-and-concise-answer_4" title="Permanent link">&para;</a></h3>
+<p><strong>Q:</strong> Can you use adb shell to inspect a release app’s private SQLite database?<br />
+<strong>A:</strong> Ordinarily not. Use approved QA exports, developer instrumentation or backend evidence; normal ADB shell is not root or general sandbox access.</p>
+<h3 id="5-common-interview-mistakes_4">5. Common interview mistakes<a class="headerlink" href="#5-common-interview-mistakes_4" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Saying every local storage object is deleted on uninstall.</li>
+<li>Treating Keystore or Keychain as ordinary shared folders.</li>
+<li>Inspecting protected app data without authorization.</li>
+</ul>
+<hr />
+<h2 id="int-06-a-shopping-cart-survives-reinstall-on-android-but-not-ios-how-would-you-investigate">INT-06 — A shopping cart survives reinstall on Android but not iOS. How would you investigate?<a class="headerlink" href="#int-06-a-shopping-cart-survives-reinstall-on-android-but-not-ios-how-would-you-investigate" title="Permanent link">&para;</a></h2>
+<p><strong>Question ID:</strong> MTF-P02-M03-INT-06<br />
+<strong>Topic:</strong> T03<br />
+<strong>Difficulty:</strong> L4<br />
+<strong>Category:</strong> Mobile Testing Fundamentals / Android vs iOS Platform Engineering<br />
+<strong>Estimated spoken delivery:</strong> 60 seconds (three point-level budgets: 20 + 20 + 20 seconds)<br />
+<strong>Source:</strong> Approved Module 03 article, topic T03; LAB-01 diagnostic evidence principles.</p>
+<h3 id="1-interview-ready-answer-natural-spoken-delivery_5">1. Interview-ready answer (natural spoken delivery)<a class="headerlink" href="#1-interview-ready-answer-natural-spoken-delivery_5" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Point 1 — 20s:</strong> I start with the expected product contract and control the account, build, reinstall sequence and backend response. I verify whether Android restored data from backup or repopulated the cart from the server, rather than assuming it came from a local database.</li>
+<li><strong>Point 2 — 20s:</strong> On iOS I distinguish app-container state, Keychain or authorized app-group state, backup behavior and the account/API response. I inspect only permitted build metadata and sanitized app evidence, not private storage on a production device.</li>
+<li><strong>Point 3 — 20s:</strong> Then I make a platform-by-storage-layer matrix and capture API request IDs before and after reinstall. The defect is in persistence or synchronization only if observed behavior violates an agreed requirement.</li>
+</ul>
+<h3 id="2-answer-structure-talking-points_5">2. Answer structure / talking points<a class="headerlink" href="#2-answer-structure-talking-points_5" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Fix expected contract, account and installation provenance.</li>
+<li>Contrast local, secure, backup and backend persistence on both platforms.</li>
+<li>Use request IDs and authorized evidence to localize divergence.</li>
+</ol>
+<h3 id="3-technical-explanation-engineering-boundaries_5">3. Technical explanation / engineering boundaries<a class="headerlink" href="#3-technical-explanation-engineering-boundaries_5" title="Permanent link">&para;</a></h3>
+<p>Reinstall is not a single universal data-reset operation. Server-side carts can reappear regardless of local storage. Backup eligibility and secure-store lifecycle can vary with configuration. The proper test combines API state, QA build settings and observed UI rather than interpreting uninstall as proof of a clean slate.</p>
+<h3 id="4-follow-up-question-and-concise-answer_5">4. Follow-up question and concise answer<a class="headerlink" href="#4-follow-up-question-and-concise-answer_5" title="Permanent link">&para;</a></h3>
+<p><strong>Q:</strong> How would you make the test repeatable?<br />
+<strong>A:</strong> Use distinct synthetic accounts with known backend state, an explicit QA reset API if authorized, and a documented reinstall or restore precondition.</p>
+<h3 id="5-common-interview-mistakes_5">5. Common interview mistakes<a class="headerlink" href="#5-common-interview-mistakes_5" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Assuming the same uninstall semantics on both platforms.</li>
+<li>Erasing shared simulator/device state to manufacture a result.</li>
+<li>Ignoring backend identity and backup restoration.</li>
+</ul>
+<hr />
+<h2 id="int-07-compare-android-runtime-permissions-with-ios-entitlements-and-privacy-authorization">INT-07 — Compare Android runtime permissions with iOS entitlements and privacy authorization.<a class="headerlink" href="#int-07-compare-android-runtime-permissions-with-ios-entitlements-and-privacy-authorization" title="Permanent link">&para;</a></h2>
+<p><strong>Question ID:</strong> MTF-P02-M03-INT-07<br />
+<strong>Topic:</strong> T04<br />
+<strong>Difficulty:</strong> L3<br />
+<strong>Category:</strong> Mobile Testing Fundamentals / Android vs iOS Platform Engineering<br />
+<strong>Estimated spoken delivery:</strong> 50 seconds (three point-level budgets: 15 + 20 + 15 seconds)<br />
+<strong>Source:</strong> Approved Module 03 article, topic T04; LAB-01 diagnostic evidence principles.</p>
+<h3 id="1-interview-ready-answer-natural-spoken-delivery_6">1. Interview-ready answer (natural spoken delivery)<a class="headerlink" href="#1-interview-ready-answer-natural-spoken-delivery_6" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Point 1 — 15s:</strong> On Android I distinguish manifest declarations, dangerous runtime grants and special access; the request and behavior depend on OS version, target SDK and resource. A declared permission is not always an active grant.</li>
+<li><strong>Point 2 — 20s:</strong> On iOS I separate signed entitlements, privacy usage descriptions and actual user authorization. An entitlement enables a capability when policy permits it; a usage string describes a resource request but neither one is user consent.</li>
+<li><strong>Point 3 — 15s:</strong> My test matrix includes not-determined, denied, granted and any restricted or limited state supported by the specific API. I check first request, denial, recovery and Settings behavior without bypassing OS restrictions.</li>
+</ul>
+<h3 id="2-answer-structure-talking-points_6">2. Answer structure / talking points<a class="headerlink" href="#2-answer-structure-talking-points_6" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Android declaration versus runtime/special access.</li>
+<li>iOS signed capability versus usage description versus user authorization.</li>
+<li>Resource-specific preconditions, denial and recovery matrix.</li>
+</ol>
+<h3 id="3-technical-explanation-engineering-boundaries_6">3. Technical explanation / engineering boundaries<a class="headerlink" href="#3-technical-explanation-engineering-boundaries_6" title="Permanent link">&para;</a></h3>
+<p>Android package grants and OEM behavior can vary, and a permission screen is not evidence that a protected operation succeeded. On iOS camera authorization via AVFoundation differs from capabilities such as associated domains. Limited access is not universally available for every resource. App signing and WDA signing are also separate from camera consent.</p>
+<h3 id="4-follow-up-question-and-concise-answer_6">4. Follow-up question and concise answer<a class="headerlink" href="#4-follow-up-question-and-concise-answer_6" title="Permanent link">&para;</a></h3>
+<p><strong>Q:</strong> Does adding NSCameraUsageDescription automatically authorize camera access?<br />
+<strong>A:</strong> No. It provides an appropriate usage explanation when required; the API still follows system authorization and capture-session behavior.</p>
+<h3 id="5-common-interview-mistakes_6">5. Common interview mistakes<a class="headerlink" href="#5-common-interview-mistakes_6" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Calling an iOS entitlement equivalent to the runtime permission prompt.</li>
+<li>Assuming all resources have a “limited” authorization state.</li>
+<li>Changing test-device permissions outside approved scope.</li>
+</ul>
+<hr />
+<h2 id="int-08-how-would-you-test-background-synchronization-reliably-on-android-and-ios">INT-08 — How would you test background synchronization reliably on Android and iOS?<a class="headerlink" href="#int-08-how-would-you-test-background-synchronization-reliably-on-android-and-ios" title="Permanent link">&para;</a></h2>
+<p><strong>Question ID:</strong> MTF-P02-M03-INT-08<br />
+<strong>Topic:</strong> T05<br />
+<strong>Difficulty:</strong> L4<br />
+<strong>Category:</strong> Mobile Testing Fundamentals / Android vs iOS Platform Engineering<br />
+<strong>Estimated spoken delivery:</strong> 60 seconds (three point-level budgets: 20 + 20 + 20 seconds)<br />
+<strong>Source:</strong> Approved Module 03 article, topic T05; LAB-01 diagnostic evidence principles.</p>
+<h3 id="1-interview-ready-answer-natural-spoken-delivery_7">1. Interview-ready answer (natural spoken delivery)<a class="headerlink" href="#1-interview-ready-answer-natural-spoken-delivery_7" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Point 1 — 20s:</strong> I begin with the product’s eventual-sync requirement and separate the business outcome from exact scheduler timing. On Android WorkManager and foreground services have different use cases; Doze, quotas, constraints and OEM power policies influence execution.</li>
+<li><strong>Point 2 — 20s:</strong> On iOS the app may be suspended, and background tasks or eligible modes are scheduled according to system policy. Requesting an earliest begin date is not an execution deadline, so an arbitrary ten-second assertion is unreliable.</li>
+<li><strong>Point 3 — 20s:</strong> I record device, OS, battery/network constraints, job registration, sanitized app logs and backend timestamps. I test permitted execution windows, duplicate prevention, recovery after resume and eventual state, marking OS-constrained cases explicitly.</li>
+</ul>
+<h3 id="2-answer-structure-talking-points_7">2. Answer structure / talking points<a class="headerlink" href="#2-answer-structure-talking-points_7" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Define eventual business outcome and supported scheduling contract.</li>
+<li>Compare Android constraints/Doze with iOS suspension/background eligibility.</li>
+<li>Correlate task registration and backend completion; avoid exact-time sleeps.</li>
+</ol>
+<h3 id="3-technical-explanation-engineering-boundaries_7">3. Technical explanation / engineering boundaries<a class="headerlink" href="#3-technical-explanation-engineering-boundaries_7" title="Permanent link">&para;</a></h3>
+<p>WorkManager persistence and constraints do not imply exact start times. Android foreground service restrictions depend on OS and target levels; iOS BackgroundTasks scheduling depends on eligibility and platform decisions. A late job can reflect expected scheduling rather than a bug. Model idempotency and durable retry state at the business layer.</p>
+<h3 id="4-follow-up-question-and-concise-answer_7">4. Follow-up question and concise answer<a class="headerlink" href="#4-follow-up-question-and-concise-answer_7" title="Permanent link">&para;</a></h3>
+<p><strong>Q:</strong> What does iOS earliestBeginDate guarantee?<br />
+<strong>A:</strong> It expresses a scheduling preference, not a promised launch time or completion deadline.</p>
+<h3 id="5-common-interview-mistakes_7">5. Common interview mistakes<a class="headerlink" href="#5-common-interview-mistakes_7" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Treating background workers like unrestricted timers.</li>
+<li>Disabling battery optimization on unmanaged devices without approval.</li>
+<li>Concluding failure from short arbitrary sleeps.</li>
+</ul>
+<hr />
+<h2 id="int-09-what-should-a-mobile-tester-check-when-an-app-resumes-with-incomplete-data-after-an-os-resource-constraint">INT-09 — What should a mobile tester check when an app resumes with incomplete data after an OS resource constraint?<a class="headerlink" href="#int-09-what-should-a-mobile-tester-check-when-an-app-resumes-with-incomplete-data-after-an-os-resource-constraint" title="Permanent link">&para;</a></h2>
+<p><strong>Question ID:</strong> MTF-P02-M03-INT-09<br />
+<strong>Topic:</strong> T05<br />
+<strong>Difficulty:</strong> L3<br />
+<strong>Category:</strong> Mobile Testing Fundamentals / Android vs iOS Platform Engineering<br />
+<strong>Estimated spoken delivery:</strong> 50 seconds (three point-level budgets: 15 + 20 + 15 seconds)<br />
+<strong>Source:</strong> Approved Module 03 article, topic T05; LAB-01 diagnostic evidence principles.</p>
+<h3 id="1-interview-ready-answer-natural-spoken-delivery_8">1. Interview-ready answer (natural spoken delivery)<a class="headerlink" href="#1-interview-ready-answer-natural-spoken-delivery_8" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Point 1 — 15s:</strong> I first separate what the UI was showing from what had been persisted before backgrounding. Both operating systems may reclaim or suspend work, so the app needs a documented restoration and retry contract.</li>
+<li><strong>Point 2 — 20s:</strong> I compare the prior request ID and pending operation with the database or backend status, while checking device resource, network and application lifecycle evidence. I do not assume a paused Activity or background scene means process termination.</li>
+<li><strong>Point 3 — 15s:</strong> I verify recovery without duplicate submissions, stale cart values or unexpected authentication loss. If resource pressure is not reproducible, I document the uncertainty instead of inventing a forced OS kill.</li>
+</ul>
+<h3 id="2-answer-structure-talking-points_8">2. Answer structure / talking points<a class="headerlink" href="#2-answer-structure-talking-points_8" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Identify durable checkpoint and in-flight work.</li>
+<li>Correlate network, OS/resource and backend evidence.</li>
+<li>Assert restoration and idempotent recovery without false process assumptions.</li>
+</ol>
+<h3 id="3-technical-explanation-engineering-boundaries_8">3. Technical explanation / engineering boundaries<a class="headerlink" href="#3-technical-explanation-engineering-boundaries_8" title="Permanent link">&para;</a></h3>
+<p>Resource constraints include memory pressure, unavailable network, process reclamation and scheduler policy, each with distinct effects. A UI interruption does not necessarily imply persistence failure. Stable QA accounts and correlation IDs help distinguish dropped work from a slow or duplicated server operation.</p>
+<h3 id="4-follow-up-question-and-concise-answer_8">4. Follow-up question and concise answer<a class="headerlink" href="#4-follow-up-question-and-concise-answer_8" title="Permanent link">&para;</a></h3>
+<p><strong>Q:</strong> Would you reproduce by force-stopping the app?<br />
+<strong>A:</strong> Only as a separately authorized force-stop scenario; it does not faithfully simulate every OS resource-reclaim mechanism.</p>
+<h3 id="5-common-interview-mistakes_8">5. Common interview mistakes<a class="headerlink" href="#5-common-interview-mistakes_8" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Conflating suspension with process death.</li>
+<li>Losing request IDs and then blaming local storage.</li>
+<li>Treating a deliberate force-stop as ordinary OS reclaim.</li>
+</ul>
+<hr />
+<h2 id="int-10-appium-tests-pass-on-android-but-fail-to-initialize-on-real-ios-ci-what-is-your-investigation-path">INT-10 — Appium tests pass on Android but fail to initialize on real iOS CI. What is your investigation path?<a class="headerlink" href="#int-10-appium-tests-pass-on-android-but-fail-to-initialize-on-real-ios-ci-what-is-your-investigation-path" title="Permanent link">&para;</a></h2>
+<p><strong>Question ID:</strong> MTF-P02-M03-INT-10<br />
+<strong>Topic:</strong> T06<br />
+<strong>Difficulty:</strong> L4<br />
+<strong>Category:</strong> Mobile Testing Fundamentals / Android vs iOS Platform Engineering<br />
+<strong>Estimated spoken delivery:</strong> 60 seconds (three point-level budgets: 20 + 20 + 20 seconds)<br />
+<strong>Source:</strong> Approved Module 03 article, topic T06; LAB-01 diagnostic evidence principles.</p>
+<h3 id="1-interview-ready-answer-natural-spoken-delivery_9">1. Interview-ready answer (natural spoken delivery)<a class="headerlink" href="#1-interview-ready-answer-natural-spoken-delivery_9" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Point 1 — 20s:</strong> I check exactly where the failure occurs: before a session, during WebDriverAgent startup, during app installation, or only after the AUT is visible. On iOS I record Xcode and Appium XCUITest-driver versions, device OS, UDID, trust and code-signing configuration.</li>
+<li><strong>Point 2 — 20s:</strong> I inspect WDA build/runner logs and separate WDA provisioning or signing from the AUT bundle, entitlements and distribution channel. Simulator success does not demonstrate that the real device accepts the same signing configuration.</li>
+<li><strong>Point 3 — 20s:</strong> Only once WDA and session readiness are confirmed do I inspect accessibility identifiers, element synchronization or business assertions. I preserve sanitized artifacts and compare against a known-working iOS device rather than adding blind retries.</li>
+</ul>
+<h3 id="2-answer-structure-talking-points_9">2. Answer structure / talking points<a class="headerlink" href="#2-answer-structure-talking-points_9" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Localize failure stage: session, WDA, install or AUT behavior.</li>
+<li>Verify real-device Xcode/driver/signing/trust separately for WDA and AUT.</li>
+<li>Investigate accessibility/business checks only after driver readiness.</li>
+</ol>
+<h3 id="3-technical-explanation-engineering-boundaries_9">3. Technical explanation / engineering boundaries<a class="headerlink" href="#3-technical-explanation-engineering-boundaries_9" title="Permanent link">&para;</a></h3>
+<p>Appium’s XCUITest automation uses WebDriverAgent infrastructure on iOS. Real-device CI depends on compatible development tools and valid provisioning/trust conditions. Android UiAutomator2 and iOS WDA have different dependencies; an Android success cannot rule out an iOS runner failure.</p>
+<h3 id="4-follow-up-question-and-concise-answer_9">4. Follow-up question and concise answer<a class="headerlink" href="#4-follow-up-question-and-concise-answer_9" title="Permanent link">&para;</a></h3>
+<p><strong>Q:</strong> If the real-device run fails with xcodebuild exit 65, is it always a signing problem?<br />
+<strong>A:</strong> No. It is a build/test-runner failure code with multiple possible causes. Inspect the detailed Xcode/WDA logs and build configuration before assigning the cause.</p>
+<h3 id="5-common-interview-mistakes_9">5. Common interview mistakes<a class="headerlink" href="#5-common-interview-mistakes_9" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Attributing WDA startup failure to the AUT.</li>
+<li>Assuming simulator signing proves real-device readiness.</li>
+<li>Applying generic retries without capturing Xcode build evidence.</li>
+</ul>
+<hr />
+<h2 id="interview-practice-and-review-checklist">Interview practice and review checklist<a class="headerlink" href="#interview-practice-and-review-checklist" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Record one uninterrupted answer for each question; compare it to the listed total delivery time without treating the estimate as an automated pass.</li>
+<li>Verify that each answer distinguishes business behavior, OS/platform policy, application state, and automation infrastructure when applicable.</li>
+<li>Use the source article's approved vocabulary. Do not claim that pressing Home forces process death or that iOS background task scheduling has a guaranteed execution instant.</li>
+<li>Acknowledge unavailable device, driver or signing evidence; never fabricate screenshots, tool outputs, credentials, logs, or professional incident ownership.</li>
+<li>If asked for demonstration commands, use the separate approved LAB-01 with an authorized target; no destructive reset or root/jailbreak operations are required.</li>
+</ul>
+<h2 id="static-qa-and-traceability">Static QA and traceability<a class="headerlink" href="#static-qa-and-traceability" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Expected ten unique question IDs and ten instances of each of the five STD-11 sections.</li>
+<li>Expected three timed spoken points per question, totaling thirty; the individual times must add to that question's advertised delivery time.</li>
+<li>Topic distribution: T01=2, T02=2, T03=2, T04=1, T05=2, T06=1. All six syllabus topics represented.</li>
+<li>Baseline claims grounded in the approved article/assessment/lab. Independent external reference and device runtime checks remain future verification gates.</li>
+<li>Status: <strong>documentation draft only</strong>; no interview rehearsal was recorded and no scoring/learner pass is claimed. Module 03 final packaging is outside this authorization.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "navigation.instant", "navigation.tracking", "navigation.indexes", "toc.follow"], "search": "../../../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
